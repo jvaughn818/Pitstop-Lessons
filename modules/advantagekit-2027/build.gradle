@@ -1,0 +1,149 @@
+plugins {
+    id "java"
+    id "application"
+    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+}
+
+// WPILib 2027 (SystemCore) requires Java 25. Pitstop picks JDK 25 for this
+// project from .wpilib/wpilib_preferences.json (decision 050).
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+def ROBOT_MAIN_CLASS = "first.Main"
+
+// Define my targets (SystemCore) and artifacts (deployable files)
+// This is added by GradleRIO's backing project DeployUtils.
+deploy {
+    targets {
+        systemcore(getTargetTypeClass('SystemCore')) {
+            // Team number is loaded either from the .wpilib/wpilib_preferences.json
+            // or from command line.
+            team = project.wpilib.getTeamNumber()
+            // Use the default systemcore host name. This must be called after setting team
+            // as happens on the line above
+            useDefaultSystemcoreHostName()
+            debug = project.wpilib.getDebugOrDefault(false)
+
+            artifacts {
+                wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {
+                    // Set to true to use debug including JNI, which will drastically impact performance.
+                    debugJni = false
+                }
+
+                // Static files artifact
+                wpilibStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
+                    files = project.fileTree('src/main/deploy')
+                    directory = '/home/systemcore/deploy'
+                    deleteOldFiles = false
+                }
+            }
+        }
+    }
+}
+
+def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
+
+// Set to true to use debug for simulation including JNI
+wpi.java.runSimWithDebugJni = false
+
+// Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
+// Also defines JUnit 5.
+dependencies {
+    annotationProcessor wpi.java.deps.wpilibAnnotations()
+    // AdvantageKit's @AutoLog annotation processor: it writes each IO's
+    // ...InputsAutoLogged class at compile time. Its version comes from the
+    // vendordep, so the two always match.
+    def akitJson = new groovy.json.JsonSlurper().parseText(
+        new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
+    annotationProcessor "org.littletonrobotics.akit:akit-autolog:$akitJson.version"
+    implementation wpi.java.deps.wpilib()
+    implementation wpi.java.vendor.java()
+
+    systemcoreDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.systemcore)
+    systemcoreDebug wpi.java.vendor.jniDebug(wpi.platforms.systemcore)
+
+    systemcoreRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.systemcore)
+    systemcoreRelease wpi.java.vendor.jniRelease(wpi.platforms.systemcore)
+
+    nativeDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.desktop)
+    nativeDebug wpi.java.vendor.jniDebug(wpi.platforms.desktop)
+    simulationDebug wpi.sim.enableDebug()
+
+    nativeRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.desktop)
+    nativeRelease wpi.java.vendor.jniRelease(wpi.platforms.desktop)
+    simulationRelease wpi.sim.enableRelease()
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+}
+
+// Headless sim: Pitstop deliberately omits the WPILib template's
+// wpi.sim.addGui() and wpi.sim.addDriverstation() (no display in the container).
+//
+// Enable the HALSim WebSocket server so the web Driver Station UI can control
+// enable/disable, mode, and e-stop over the network.
+// See docs/decisions/015-halsim-control-protocol.md.
+wpi.sim.addWebsocketsServer().defaultEnabled = true
+
+application.mainClass = ROBOT_MAIN_CLASS
+
+deployArtifact.configureApplication(application)
+wpi.java.configureApplication(application)
+wpi.java.configureTestTasks(test)
+
+jar {
+    from('src') { into 'backup/src' }
+    from('vendordeps') { into 'backup/vendordeps' }
+    from('build.gradle') { into 'backup' }
+}
+
+// AdvantageKit replay: `./gradlew replay` in the terminal. Pitstop's Start button
+// loads the HAL websocket extension (that's how its Driver Station reaches the
+// robot), and AdvantageKit refuses to replay with any extension loaded. This
+// task runs the same robot program with none, reading the newest log in logs/
+// (or the one in -Plog=logs/<name>.wpilog) and writing <name>_sim.wpilog.
+tasks.register("replay", JavaExec) {
+    group = "AdvantageKit"
+    description = "Replays the newest log in logs/ and writes a _sim copy."
+    // Unpacks the native libraries the robot code needs.
+    dependsOn "simulateExternalJava"
+    mainClass = ROBOT_MAIN_CLASS
+    classpath = sourceSets.main.runtimeClasspath
+    workingDir = projectDir
+    // The same flags GradleRIO 2027's run task uses.
+    jvmArgs "--add-opens", "java.base/jdk.internal.vm=ALL-UNNAMED",
+        "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+        "--enable-native-access=ALL-UNNAMED"
+    doFirst {
+        def log = project.findProperty("log")
+        if (log == null) {
+            def logs = fileTree("logs") { include "*.wpilog"; exclude "*_sim.wpilog" }.files
+            if (logs.isEmpty()) {
+                throw new GradleException("No log in logs/ to replay: click Start and run the robot first.")
+            }
+            log = logs.max { it.lastModified() }
+        }
+        def sim = new groovy.json.JsonSlurper().parse(file("build/sim/java.json"))[0]
+        systemProperty "java.library.path", sim.libraryDir
+        environment "LD_LIBRARY_PATH", sim.libraryDir
+        environment "DYLD_LIBRARY_PATH", sim.libraryDir
+        environment.remove("HALSIM_EXTENSIONS")
+        // REPLAY switches Constants.currentMode(); AKIT_LOG_PATH is AdvantageKit's own
+        // setting for which log LogFileUtil.findReplayLog() returns.
+        environment "REPLAY", "true"
+        environment "AKIT_LOG_PATH", file(log).absolutePath
+        println "Replaying ${file(log).name}"
+    }
+}
+
+// Configure string concat to always inline compile
+tasks.withType(JavaCompile) {
+    options.compilerArgs.add '-XDstringConcat=inline'
+}

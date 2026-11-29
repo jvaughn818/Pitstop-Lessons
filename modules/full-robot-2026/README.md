@@ -1,0 +1,171 @@
+# Full Robot (2026)
+
+> Owner: **Pitstop** · Author: **jvaughn818**
+
+**Lesson 4.** Everything from the first three lessons on one robot: the
+swerve drivetrain, the elevator and arm, and a new **intake** that picks up
+game pieces. Autonomous routines drive paths, pick up pieces and score them,
+and you can play the same game yourself in Teleop.
+
+## What you'll learn
+
+- How a whole **command-based** robot is put together: four subsystems, each
+  owning its own hardware, and one `RobotContainer` that combines them.
+- How to build **game-piece actions** out of small subsystem commands with
+  `Commands.parallel`, `andThen`, `Commands.sequence` and `withTimeout`.
+- Why two commands can run at once only when they use **different
+  subsystems**, so the robot can drive a path while it raises the elevator.
+- How a **sensor** (a beam-break on a `DigitalInput`) and a **`Trigger`** turn
+  "the robot let go of a piece" into a scored point.
+
+## How to read this project
+
+The same command-based shape as every lesson, with more subsystems. The
+indented tree under `RobotContainer.java` shows how they are composed into
+game-piece commands.
+
+```text
+Main.java                 starts WPILib, which creates Robot
+ └─ Robot.java             the lifecycle: runs the CommandScheduler every 20 ms
+     └─ RobotContainer.java   builds the robot and composes its commands
+         ├─ subsystems/Drivetrain.java    swerve driving (sticks by default)
+         │   └─ subsystems/SwerveModule.java   one wheel: drive + steer (x4)
+         ├─ subsystems/Elevator.java      moveTo(height)
+         ├─ subsystems/Arm.java           moveTo(angle), rides on the elevator
+         ├─ subsystems/Intake.java        intake() / eject(), beam-break sensor
+         │
+         ├─ stow() / intakePosition() / scorePosition()
+         │     = parallel(elevator.moveTo, arm.moveTo)
+         ├─ intakePiece()   = parallel(intakePosition, intake.intake) → stow
+         ├─ scorePiece()    = intake.eject → stow
+         ├─ autos: scorePreload() → driveToPickup() → driveToGoalAndScore()
+         │     each = parallel(FollowPath, a position) → intake/eject
+         │
+         ├─ commands/FollowPath.java   drives one path (needs only the drivetrain)
+         ├─ GameField.java             the simulated game: pickup, goal, score
+         └─ MechanismView.java         draws elevator + arm + intake (read last)
+Constants.java            every number that describes the robot, in one place
+```
+
+1. **`RobotContainer.java`** first. It shows the whole robot: the four
+   subsystems, which button starts which command, and how the autos are built
+   out of the subsystems' small commands.
+2. **`subsystems/Intake.java`**: the new subsystem. Rollers, a beam-break
+   sensor, and how simulation pretends to be a game piece.
+3. **`commands/FollowPath.java`**: a command written as its own class, which
+   drives the robot along a path.
+4. **`subsystems/Elevator.java`** and **`subsystems/Arm.java`**: the same as
+   lesson 3. Skim them if you've done it.
+5. **`subsystems/Drivetrain.java`** and **`subsystems/SwerveModule.java`**: the
+   same as lessons 1 and 2.
+6. **`GameField.java`**: the small game the simulation plays: where you pick
+   up, where you score, and the score.
+7. **`Constants.java`**: the field positions and limits you'll change in
+   *Things to try*.
+8. **`Robot.java`**, **`Main.java`** and **`MechanismView.java`**: the same in
+   almost every project. You rarely edit them.
+
+Comments marked **`TRY IT:`** point at the experiments below. Search for
+`TRY IT` to find them all.
+
+## Running it
+
+1. Click **Start**. The first build takes a minute.
+2. Open the Driver Station's **Auto** tab and pick **Two pieces**.
+3. Choose **Auto** and click **Enable**.
+
+The robot starts holding a piece. It drives to the goal while raising the
+elevator and arm, scores, turns around to pick up another piece from the
+loading station, and comes back to score that one too.
+
+AdvantageScope opens on the **Field** tab. The two arrows are the **loading
+station** (bottom left) and the **goal** (top right); they point the way the
+robot faces to use them. The other tabs:
+
+- **Mechanism**: the elevator and arm from the side. The intake on the end of
+  the arm turns yellow while it holds a piece.
+- **Swerve**: the four modules, as in lesson 1.
+- **Intake & Score**: roller speed, a gold stripe while the robot holds a
+  piece, and the score.
+
+## Playing it in Teleop
+
+Click the Driver Station first so it gets the keys.
+
+| Action | Gamepad | Keyboard |
+|--------|---------|----------|
+| Drive | Left stick | W A S D |
+| Spin | Right stick | ← → |
+| Intake (hold) | Right trigger | O |
+| Raise to score | Y | I |
+| Let go of the piece | Left trigger | Q |
+| Stow | A | K |
+| Reset "forward" | Back | R |
+
+Drive to the loading station arrow and hold **O**: the arm goes down, the
+rollers spin, and once the piece is in, the arm stows. Drive to the goal arrow,
+press **I** to raise, then **Q** to score. A piece let go anywhere else, or
+without raising first, counts as a miss.
+
+## How it works
+
+### Command-based in one paragraph
+
+A **subsystem** is a piece of the robot with its own motors (`Drivetrain`,
+`Elevator`, `Arm`, `Intake`). A **command** is an action that uses one or more
+subsystems (`intake.intake()`). A **trigger** starts a command: a button
+(`driver.y().onTrue(scorePosition())`) or any condition
+(`new Trigger(intake::hasPiece)`). Every 20 ms, `Robot.robotPeriodic()` runs
+the **CommandScheduler**, which calls each subsystem's `periodic()`, starts
+commands whose triggers fired, and runs one step of each running command. A
+subsystem runs one command at a time, so a new command that needs it
+interrupts the old one. The drivetrain's **default command** (driving with the
+sticks) runs whenever nothing else needs it.
+
+### Putting the robot together
+
+**Four subsystems** (`subsystems/`): `Drivetrain` and `SwerveModule` from
+lessons 1 and 2, `Elevator` and `Arm` from lesson 3, and the new `Intake`.
+Each one owns its hardware and offers small commands like `moveTo(...)`,
+`intake()` and `eject()`.
+
+**RobotContainer** builds bigger actions out of those commands:
+
+- `Commands.parallel(a, b)` runs two commands at once and finishes when both
+  are done. The autos drive a path *while* raising the elevator.
+- `a.andThen(b)` runs one after the other: pick up a piece, *then* stow.
+- `withTimeout(2.0)` gives up instead of waiting forever if the robot misses
+  the piece.
+
+A command can only use a subsystem that nothing else is using. The path
+needs the drivetrain and `scorePosition()` needs the elevator and the arm, so
+they can run at the same time.
+
+**The intake's sensor** is a `DigitalInput` reading a beam-break: a beam of
+light across the intake that a piece blocks. In simulation there is no real
+piece, so `Intake.simulationPeriodic()` breaks the beam (with `DIOSim`) when
+the rollers pull in a piece that is in reach, and clears it when they push it
+out. The rest of the code can't tell the difference.
+
+**Scoring** uses a `Trigger`: `new Trigger(intake::hasPiece).onFalse(...)`
+runs a command the moment the robot lets go of a piece. `GameField` counts it
+as scored if the robot is at the goal with the arm raised.
+
+## Things to try
+
+Each of these has a `TRY IT:` comment at the line to change.
+
+- Change `Constants.Field.kScoringPose` (`Constants.java`) to move the goal.
+  The autos follow it, because their paths are built from the same constant.
+  If a path looks odd, move the `(4.0, 2.5)` waypoint the two return trips
+  share (`driveToPickup()` in `RobotContainer.java`).
+- Add a **Three pieces** auto in `RobotContainer.java` (`configureAutos()`):
+  one more `driveToPickup()` and `driveToGoalAndScore()`.
+- Make the driving slower while the elevator is up, so a tall robot doesn't
+  tip (`configureDriving()` in `RobotContainer.java`; hint: scale the drive
+  speeds by `elevator.getHeightMeters()`).
+- Bind the right bumper (U key) to drive to the goal by itself
+  (`configureButtons()` in `RobotContainer.java`): make a path from
+  `drivetrain.getPose()` to the scoring pose and follow it. Wrap it in
+  `Commands.defer(...)` so the path is made when you press the button, not
+  when the robot boots.

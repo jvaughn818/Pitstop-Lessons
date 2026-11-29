@@ -1,0 +1,7 @@
+.DS_Store
+
+# Generated Java/Gradle output.
+**/bin/
+**/build/
+**/.gradle/
+**/src/main/java/frc/robot/BuildConstants.java

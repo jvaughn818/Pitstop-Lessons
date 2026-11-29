@@ -1,0 +1,97 @@
+{
+	"version": "26.0.2",
+	"hubs": [
+		{
+			"x": 0,
+			"y": 0,
+			"width": 1100,
+			"height": 650,
+			"state": {
+				"sidebar": {
+					"width": 250,
+					"expanded": []
+				},
+				"tabs": {
+					"selected": 1,
+					"tabs": [
+						{
+							"type": 0,
+							"title": "",
+							"controller": null,
+							"controllerUUID": "pitstop-doc",
+							"renderer": "#/",
+							"controlsHeight": 0
+						},
+						{
+							"type": 2,
+							"title": "Field",
+							"controllerUUID": "pitstop-field",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"sources": [
+									{
+										"type": "robot",
+										"logKey": "NT:/Telemetry/Drivetrain/Pose",
+										"logType": "Pose2d",
+										"visible": true,
+										"options": {
+											"bumpers": ""
+										}
+									}
+								],
+								"orientation": 0,
+								"size": "large"
+							}
+						},
+						{
+							"type": 9,
+							"title": "Swerve",
+							"controllerUUID": "pitstop-swerve",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"sources": [
+									{
+										"type": "statesLegacy",
+										"logKey": "NT:/Telemetry/Drivetrain/MeasuredStates",
+										"logType": "NumberArray",
+										"visible": true,
+										"options": {
+											"color": "#ff0000",
+											"arrangement": "0,1,2,3",
+											"units": "radians"
+										}
+									},
+									{
+										"type": "statesLegacy",
+										"logKey": "NT:/Telemetry/Drivetrain/DesiredStates",
+										"logType": "NumberArray",
+										"visible": true,
+										"options": {
+											"color": "#0000ff",
+											"arrangement": "0,1,2,3",
+											"units": "radians"
+										}
+									},
+									{
+										"type": "rotation",
+										"logKey": "NT:/Telemetry/Drivetrain/Heading",
+										"logType": "Rotation2d",
+										"visible": true,
+										"options": {}
+									}
+								],
+								"maxSpeed": 4.0,
+								"sizeX": 0.58,
+								"sizeY": 0.58,
+								"orientation": 0
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"satellites": []
+}

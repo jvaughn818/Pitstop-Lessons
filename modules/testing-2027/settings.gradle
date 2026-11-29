@@ -1,0 +1,35 @@
+import org.gradle.internal.os.OperatingSystem
+
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        // Local WPILib install lookup retained for non-container dev convenience.
+        // In Pitstop the plugin comes from the Gradle Plugin Portal and WPILib
+        // artifacts from frcmaven (GradleRIO adds those repositories itself).
+        String wpilibYear = '2027_alpha7'
+        File wpilibHome
+        def os = OperatingSystem.current()
+        if (os.isWindows()) {
+            String publicFolder = System.getenv('PUBLIC') ?: 'C:\\Users\\Public'
+            wpilibHome = new File(new File(publicFolder, 'wpilib'), wpilibYear)
+        } else if (os.isLinux()) {
+            String xdgDataHome = System.getenv('XDG_DATA_HOME')
+            if (xdgDataHome == null || xdgDataHome.trim().isEmpty() || !new File(xdgDataHome).isAbsolute()) {
+                xdgDataHome = new File(System.getProperty('user.home'), '.local/share').getPath()
+            }
+            wpilibHome = new File(new File(xdgDataHome, 'wpilib'), wpilibYear)
+        } else {
+            wpilibHome = new File(new File(System.getProperty('user.home'), '.wpilib'), wpilibYear)
+        }
+        def wpilibHomeMaven = new File(wpilibHome, 'maven')
+        if (wpilibHomeMaven.exists()) {
+            maven { name = 'wpilibHome'; url = wpilibHomeMaven }
+        }
+    }
+}
+
+Properties props = System.getProperties()
+props.setProperty('org.gradle.internal.native.headers.unresolved.dependencies.ignore', 'true')
+
+rootProject.name = 'frc-training-robot-2027'

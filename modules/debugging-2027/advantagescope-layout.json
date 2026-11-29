@@ -1,0 +1,144 @@
+{
+	"version": "26.0.2",
+	"hubs": [
+		{
+			"x": 0,
+			"y": 0,
+			"width": 1100,
+			"height": 650,
+			"state": {
+				"sidebar": {
+					"width": 250,
+					"expanded": []
+				},
+				"tabs": {
+					"selected": 1,
+					"tabs": [
+						{
+							"type": 0,
+							"title": "",
+							"controller": null,
+							"controllerUUID": "pitstop-doc",
+							"renderer": "#/",
+							"controlsHeight": 0
+						},
+						{
+							"type": 10,
+							"title": "Mechanism",
+							"controllerUUID": "pitstop-mechanism",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": [
+								{
+									"type": "mechanism",
+									"logKey": "NT:/Telemetry/Mechanism",
+									"logType": "Mechanism2d",
+									"visible": true,
+									"options": {}
+								}
+							]
+						},
+						{
+							"type": 1,
+							"title": "Elevator",
+							"controllerUUID": "pitstop-elevator",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"leftSources": [
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Elevator/Height",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#00ff00",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Elevator/Setpoint",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#0000ff",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Elevator/Goal",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff8c00",
+											"size": "normal"
+										}
+									}
+								],
+								"rightSources": [
+									{
+										"type": "stepped",
+										"logKey": "NT:/Telemetry/Elevator/Volts",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff00ff",
+											"size": "normal"
+										}
+									}
+								],
+								"discreteSources": []
+							}
+						},
+						{
+							"type": 1,
+							"title": "Arm",
+							"controllerUUID": "pitstop-arm",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"leftSources": [
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Arm/AngleDegrees",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#00ff00",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Arm/SetpointDegrees",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#0000ff",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Arm/GoalDegrees",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff8c00",
+											"size": "normal"
+										}
+									}
+								],
+								"rightSources": [],
+								"discreteSources": []
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"satellites": []
+}
