@@ -49,7 +49,11 @@ Comments marked **`TRY IT:`** point at the experiments below. Search for
 ## Running it
 
 1. Click **Start**. The first build takes a minute.
-2. Open the Driver Station's **Auto** tab and pick a path.
+2. In the Driver Station, open its **Auto** tab and pick one of the paths
+   listed under *The autos*. Leave the **PathPlanner** tab alone for this
+   lesson: these paths are written in Java, and the "Example" path
+   PathPlanner offers isn't part of this project, so running it does
+   nothing. PathPlanner gets its own lesson.
 3. Choose **Auto** and click **Enable**.
 
 Teleop still drives like lesson 1 (W A S D to drive, ← → to spin).
