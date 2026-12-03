@@ -169,7 +169,9 @@ setpoint.velocity < 0
 Press Enter. Now it only pauses when the profile wants the elevator to go
 *down*. Click **Debug**, press **High**, then **Stow**. When it pauses, look at
 `feedforward` and `feedback` in **Variables**: they add up to the voltage the
-controller is asking for. Press **Step Over** and look at `volts`.
+controller is asking for. Press **Step Over**, then open `this` in
+**Variables** and look at `volts`: it's a field of the elevator, not a local
+variable, so it isn't under **Local**.
 
 **Logpoints** are the same idea without pausing. Right-click the margin,
 choose **Add Logpoint...**, and type a message with values in braces, such as
