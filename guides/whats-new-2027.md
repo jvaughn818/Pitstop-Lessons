@@ -109,8 +109,11 @@ v3's API is still changing from alpha to alpha, so **Pitstop's 2027 lessons
 use Commands v2**, the library a ported 2026 project uses. We'll move the
 lessons to Commands v3 once its API settles. To try it now,
 [Commands v3 (2027)](lesson:commands-v3-2027) rewrites the Mechanisms lesson
-with it. WPILib's own v3 template also uses op modes (`OpModeRobot`), which
-Pitstop's Driver Station doesn't select yet, so the lesson uses `TimedRobot`.
+with it, and
+[Swerve Drive with Commands v3 (2027)](lesson:swerve-commands-v3-2027) the
+Swerve Drive lesson. WPILib's own v3 template also uses op modes
+(`OpModeRobot`), which Pitstop's Driver Station doesn't select yet, so these
+lessons use `TimedRobot`.
 
 ## Telemetry and dashboards
 

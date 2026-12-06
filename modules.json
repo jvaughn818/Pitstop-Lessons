@@ -260,12 +260,24 @@
 			"author": "jvaughn818"
 		},
 		{
+			"id": "swerve-commands-v3-2027",
+			"title": "Swerve Drive with Commands v3 (2027 / SystemCore)",
+			"description": "After Swerve Drive (2027): the same simulated swerve drivetrain rewritten with Commands v3, WPILib 2027's new command library. Joystick driving as a default command, timed drives written as loops, autos built with sequence and with a for loop, and an auto started from a trigger. A first look: Commands v3 is still changing.",
+			"subdir": "modules/swerve-commands-v3-2027",
+			"kind": "robot",
+			"order": 92,
+			"group": "Robot programming",
+			"season": 2027,
+			"owner": "Pitstop",
+			"author": "jvaughn818"
+		},
+		{
 			"id": "motor-controllers-2027",
 			"title": "Motor Controllers: TalonFX and SPARK MAX (2027 / SystemCore)",
 			"description": "After Mechanisms (2027): the same elevator and arm, with the control loops running on a CTRE TalonFX (Phoenix 6 Motion Magic) and a REV SPARK MAX (MAXMotion). CAN IDs and buses, configuration, units and vendor simulation. Java 25; the vendor libraries are in alpha.",
 			"subdir": "modules/motor-controllers-2027",
 			"kind": "robot",
-			"order": 92,
+			"order": 93,
 			"group": "Robot programming",
 			"season": 2027,
 			"owner": "Pitstop",
