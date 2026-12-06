@@ -14,7 +14,8 @@
 - **Every package moved:** `edu.wpi.first.*` → `org.wpilib.*`. Your own code
   moves from `frc.robot` to `first.robot`.
 - **The command library is `org.wpilib.command2`**, a vendor library
-  (`vendordeps/CommandsV2.json`) with the same commands and triggers.
+  (`vendordeps/CommandsV2.json`) with the same commands and triggers. A new
+  library, **Commands v3**, ships beside it and is still changing.
 - **`Telemetry.log()` replaces hand-made NetworkTables publishers**, and
   **`Selectable` + `Tunables` replace `SendableChooser` + `SmartDashboard`**.
 - **Math renames:** `ChassisSpeeds` → `ChassisVelocities`,
@@ -85,6 +86,31 @@ and it comes from `vendordeps/CommandsV2.json`. `Commands.sequence`,
 
 See [Robot Starter (2027)](lesson:robot-starter-2027) and
 [Full Robot (2027)](lesson:full-robot-2027).
+
+### Commands v3
+
+WPILib 2027 also ships **Commands v3** (`org.wpilib.command3`,
+`vendordeps/CommandsV3.json`), a new command library that sits beside v2, not
+in place of it. A project uses one or the other; the two vendordeps refuse to
+be installed together. The ideas are the same (only one command uses a
+mechanism at a time, triggers start commands), but commands are written
+differently:
+
+| Commands v2 | Commands v3 |
+|------|------|
+| `SubsystemBase` with `periodic()` | `Mechanism`, with no `periodic()`; `Scheduler.getDefault().addPeriodic(...)` for logging and simulation |
+| `runOnce(...).andThen(Commands.waitUntil(...))` | `run(coroutine -> { ...; coroutine.yield(); ... })`: plain code that pauses until the next loop |
+| `Commands.sequence(a, b)` | `Command.sequence(a, b).named("...")`, or `coroutine.await(a); coroutine.await(b);` |
+| `withName(...)` optional | `named(...)` required on every command |
+| `CommandScheduler.getInstance().run()` | `Scheduler.getDefault().run()` |
+| Auto in `autonomousInit()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
+
+v3's API is still changing from alpha to alpha, so **Pitstop's 2027 lessons
+use Commands v2**, the library a ported 2026 project uses. We'll move the
+lessons to Commands v3 once its API settles. To try it now,
+[Commands v3 (2027)](lesson:commands-v3-2027) rewrites the Mechanisms lesson
+with it. WPILib's own v3 template also uses op modes (`OpModeRobot`), which
+Pitstop's Driver Station doesn't select yet, so the lesson uses `TimedRobot`.
 
 ## Telemetry and dashboards
 
