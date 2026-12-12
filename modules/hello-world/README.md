@@ -23,8 +23,8 @@ Comments marked **`TRY IT:`** point at the experiments below. Search for
 
 ## Running it
 
-Click the editor **Run** button. You should see `Hello, World!` printed in the
-terminal.
+Click **Run** just above `main` in `Main.java`. You should see
+`Hello, World!` printed in the terminal.
 
 ## Things to try
 
