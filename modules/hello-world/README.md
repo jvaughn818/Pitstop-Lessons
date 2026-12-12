@@ -36,4 +36,4 @@ break, so experiment and see what happens. Each of these starts at the
 - Add variables, do some math, write a loop.
 
 When you're ready to learn Java properly, load **Java Basics 1: Variables and
-Math** from **Switch Project**.
+Math** from **Switch project**.

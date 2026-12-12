@@ -68,7 +68,9 @@ DriverInputTest > aFullPushIsStillFull() FAILED
     org.opentest4j.AssertionFailedError: expected: <-1.0> but was: <-1.2222222222222223>
 ```
 
-If any test fails, the build ends with **BUILD FAILED**. Click **Start** as
+If any test fails, the build ends with **BUILD FAILED** and the Console's
+**Code** badge says **Build failed**. That's expected here: a test caught
+something. Click **Start** as
 usual to run the robot; it runs even while tests fail.
 
 ## How it works
@@ -96,7 +98,8 @@ They are never deployed to the robot.
 
 ## Part 1: Make the tests pass
 
-Click **Build**. Two of `DriverInputTest`'s four tests fail.
+Choose **Build** from the **▾** beside **Start**. Two of `DriverInputTest`'s
+four tests fail.
 
 Read the failure: the test name says what should happen, `expected` is what
 the test wanted and `was` is what the code gave. Below that is a stack
@@ -104,8 +107,8 @@ trace. Skip JUnit's own `org.junit` lines: the first line with
 `frc.robot.util.DriverInputTest` in it says which line of the test failed.
 
 Both failures are about negative numbers. Fix `DriverInput.deadband` in
-`src/main/java/frc/robot/util/DriverInput.java` (not the tests!) and click
-**Build** again until every test passes. `Math.abs` and `Math.copySign` help.
+`src/main/java/frc/robot/util/DriverInput.java` (not the tests!) and run
+**▾ → Build** again until every test passes. `Math.abs` and `Math.copySign` help.
 
 ## Part 2: Write your own tests
 
@@ -117,9 +120,9 @@ should do. At the bottom of `DriverInputTest`, add tests that check:
 - a full push, `1.0` and `-1.0`, is still full;
 - `0.0` gives `0.0`.
 
-Copy an existing test, rename it, and change what it checks. Build. To check
+Copy an existing test, rename it, and change what it checks, then run **▾ → Build**. To check
 that a test can actually fail, break `squareKeepSign` on purpose (return
-`value * value`), build, see your test fail, then put it back.
+`value * value`), run **▾ → Build**, see your test fail, then put it back.
 
 ## Part 3: Test a subsystem in simulation
 
@@ -142,7 +145,7 @@ check that `moveTo(0.0)` brings it back down within two seconds.
 
 Then see it earn its keep. In `Elevator.periodic()`, change the clamp to
 `MathUtil.clamp(feedforward + feedback, 0.0, 12.0)`, the bug from the
-Debugging lesson, and click **Build**. Your test catches it without anyone
+Debugging lesson, and run **▾ → Build**. Your test catches it without anyone
 pressing a button. Put the clamp back to `-12.0, 12.0`.
 
 ## Things to try

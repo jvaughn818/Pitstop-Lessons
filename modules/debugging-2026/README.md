@@ -87,7 +87,8 @@ button is pressed.
 Click the **▾** beside **Start** and choose **Debug**. The robot waits until
 the editor's debugger connects, which can take a little while the first time
 the editor opens a project. Then it runs as normal until it reaches a
-**breakpoint**.
+**breakpoint**. If a Debug run is already going, **Restart** runs it in
+Debug again.
 
 - **Set a breakpoint:** click in the editor's margin, just left of a line
   number. A red dot appears. The robot pauses *before* running that line.
@@ -107,9 +108,11 @@ expected. Click **Continue** and it picks up again.
 ## Bug 1: Auto crashes the robot
 
 **Symptom:** pick **Visit every position** in the Driver Station's **Auto**
-tab and enable **Auto**. The robot code stops.
+tab and enable **Auto**. The robot code stops, and the Console's **Code**
+badge says **Robot crashed**.
 
-**Tool: the stack trace.** Look at the console under the editor. When Java
+**Tool: the stack trace.** Open the **Console** tab of the Driver Station, at the
+bottom of the page. When Java
 code throws an exception nobody catches, WPILib prints it with a **stack
 trace**: the exception, a message, then one `at ...` line per method that was
 running, innermost first. Read it top down:
@@ -120,7 +123,8 @@ running, innermost first. Read it top down:
    happened. The lines below it are who called that.
 
 You can see what's wrong from the stack trace. To check that you're right,
-set a breakpoint on that line, click **Debug**, pick the same auto and enable
+set a breakpoint on that line, choose **Debug** from the **▾** beside
+**Start**, pick the same auto and enable
 it. When it pauses, look at `name` and open `autos` in **Variables**.
 
 ## Bug 2: High doesn't raise the arm
@@ -129,8 +133,8 @@ it. When it pauses, look at `name` and open `autos` in **Variables**.
 but the arm stays level instead of pointing up at 60°.
 
 **Tool: breakpoints and the call stack.** Open `subsystems/Arm.java` and set a
-breakpoint on the first line of `moveTo`, the `double goal = ...` line. Click
-**Debug**.
+breakpoint on the first line of `moveTo`, the `double goal = ...` line.
+Choose **Debug** from the **▾** beside **Start**.
 
 It pauses while the robot is still starting up, before you press anything.
 That's a clue in itself: `moveTo` doesn't move the arm. It *builds* a command
@@ -167,7 +171,7 @@ setpoint.velocity < 0
 ```
 
 Press Enter. Now it only pauses when the profile wants the elevator to go
-*down*. Click **Debug**, press **High**, then **Stow**. When it pauses, look at
+*down*. Choose **Debug** from the **▾** beside **Start**, press **High**, then **Stow**. When it pauses, look at
 `feedforward` and `feedback` in **Variables**: they add up to the voltage the
 controller is asking for. Press **Step Over**, then open `this` in
 **Variables** and look at `volts`: it's a field of the elevator, not a local
