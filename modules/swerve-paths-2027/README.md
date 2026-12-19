@@ -5,7 +5,7 @@
 **Lesson 2.** The swerve robot from *Swerve Drive* now drives smooth, curved
 paths in autonomous. You'll see how a path is generated, how the robot
 follows it, and how to tune the follower by watching AdvantageScope. It runs
-on **Java 25** and WPILib 2027 (still in alpha).
+on **Java 25** and WPILib 2027 (in beta).
 
 ## What you'll learn
 
@@ -158,14 +158,14 @@ Search for it to see them all side by side with what 2026 used.
 | `state.optimize(...)`, `cosineScale(...)` change the state | return a new value, so they chain |
 | `setModuleStates`, `getState`, `setDesiredState`, ... | `setModuleVelocities`, `getVelocity`, `setDesiredVelocity`, ... |
 | `odometry.getPoseMeters()` | `odometry.getPose()` |
-| `LinearSystemId.createDCMotorSystem` | `Models.singleJointedArmFromPhysicalConstants` |
+| `LinearSystemId.createDCMotorSystem` | `Models.angularPositionFromPhysicalConstants` |
 | `sim.getAngularPositionRad()`, `getAngularVelocityRadPerSec()` | `sim.getAngularPosition()`, `getAngularVelocity()` |
 | `DCMotor.KvRadPerSecPerVolt` | `DCMotor.Kv` |
 | NetworkTables `StructPublisher` fields | `Telemetry.log("Drivetrain/Pose", value, Pose2d.struct)`, under `/Telemetry/` |
 | `Rotation2d.kZero`, `kCCW_90deg` | `Rotation2d.ZERO`, `CCW_90DEG` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 
 The ideas (trajectories, feedforward plus feedback, a separate heading
 controller) are exactly the same, and so is `FollowPath`'s logic.

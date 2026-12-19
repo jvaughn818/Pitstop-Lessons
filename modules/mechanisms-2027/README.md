@@ -6,7 +6,7 @@
 a mechanism moves to a position smoothly and holds it against gravity, using a
 **motion profile**, **feedforward** and **PID**: the same recipe teams use for
 lifts, arms, wrists and shooters. It runs on **Java 25** and WPILib 2027
-(still in alpha).
+(in beta).
 
 ## What you'll learn
 
@@ -132,6 +132,6 @@ Search for it to see them all side by side with what 2026 used.
 | `sim.getPositionMeters()`, `getAngleRads()` | `sim.getPosition()`, `getAngle()` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `DCMotor.Kt`, `R`, `Kv` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 
 The ideas (subsystems, commands, the control loop) are exactly the same.

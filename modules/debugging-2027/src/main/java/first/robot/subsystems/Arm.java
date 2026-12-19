@@ -18,7 +18,7 @@ import static first.robot.Constants.Arm.kV;
 
 import org.wpilib.math.controller.ProfiledPIDController;
 import org.wpilib.math.trajectory.TrapezoidProfile;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 // Changed in 2027: RobotState (was DriverStation) and Telemetry (was hand-made publishers), as in
 // Elevator.
 import org.wpilib.driverstation.RobotState;
@@ -64,7 +64,7 @@ public class Arm extends SubsystemBase {
   private double volts = 0.0;
 
   public Arm() {
-    controller.setTolerance(Units.degreesToRadians(2.0));
+    controller.setTolerance(UnitConversions.degreesToRadians(2.0));
     controller.reset(getAngleRadians());
     controller.setGoal(getAngleRadians());
   }
@@ -84,7 +84,7 @@ public class Arm extends SubsystemBase {
   public Command moveTo(double degrees) {
     // Changed in 2027: Java's Math.clamp (WPILib's MathUtil has no clamp).
     double goal =
-        Math.clamp(Units.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
+        Math.clamp(UnitConversions.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
     return runOnce(() -> controller.setGoal(goal))
         .andThen(Commands.waitUntil(this::atGoal))
         .withName("Arm to " + degrees + " deg");
@@ -111,10 +111,10 @@ public class Arm extends SubsystemBase {
       volts = Math.clamp(feedforward + feedback, -12.0, 12.0);
     }
 
-    Telemetry.log("Arm/AngleDegrees", Units.radiansToDegrees(angle));
+    Telemetry.log("Arm/AngleDegrees", UnitConversions.radiansToDegrees(angle));
     Telemetry.log(
-        "Arm/SetpointDegrees", Units.radiansToDegrees(controller.getSetpoint().position));
-    Telemetry.log("Arm/GoalDegrees", Units.radiansToDegrees(controller.getGoal().position));
+        "Arm/SetpointDegrees", UnitConversions.radiansToDegrees(controller.getSetpoint().position));
+    Telemetry.log("Arm/GoalDegrees", UnitConversions.radiansToDegrees(controller.getGoal().position));
     Telemetry.log("Arm/Volts", volts);
   }
 

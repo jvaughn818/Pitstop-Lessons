@@ -8,8 +8,8 @@ what it did in the Mechanisms lesson; only the way the commands are written
 changes. Read the two projects side by side to see the difference.
 
 > **Commands v3 is still changing.** It is new in WPILib 2027, and its API is
-> still changing from one alpha to the next. This lesson is a first look,
-> built on WPILib 2027 alpha 8. Pitstop's other 2027 lessons use **Commands
+> still changing from one release to the next. This lesson is a first look,
+> built on WPILib 2027 Beta 1. Pitstop's other 2027 lessons use **Commands
 > v2**, the library teams know from 2026. We'll move lessons to Commands v3
 > once its API settles.
 
@@ -21,7 +21,7 @@ changes. Read the two projects side by side to see the difference.
   `coroutine.yield()`, `await(...)` and `wait(...)`.
 - How **mechanisms**, **default commands** and **periodic callbacks** replace
   subsystems and their `periodic()` method.
-- How to start the auto from a **trigger** instead of `autonomousInit()`.
+- How to start the auto from a **trigger** instead of `autonomousStart()`.
 
 ## v2 and v3 in one table
 
@@ -35,7 +35,7 @@ changes. Read the two projects side by side to see the difference.
 | `Commands.sequence(...)`, `Commands.parallel(...)` | `Command.sequence(...)`, `Command.parallel(...)`, or write the steps out with `await(...)` |
 | `Commands.waitSeconds(1.0)` | `Command.waitFor(Seconds.of(1.0))`, or `coroutine.wait(Seconds.of(1.0))` inside a command |
 | `CommandScheduler.getInstance().run()` | `Scheduler.getDefault().run()` |
-| Auto started in `autonomousInit()`, cancelled in `teleopInit()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
+| Auto started in `autonomousStart()`, cancelled in `teleopStart()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
 | `asProxy()` so an auto can run twice | Not needed: a command can run again once it has finished |
 
 The two libraries can't be in the same project: a robot uses one or the

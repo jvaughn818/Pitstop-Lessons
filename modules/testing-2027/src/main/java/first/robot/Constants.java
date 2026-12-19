@@ -6,7 +6,7 @@ package first.robot;
 // Changed in 2027: DCMotor is in org.wpilib.math.system (was
 // edu.wpi.first.math.system.plant), and Units in org.wpilib.math.util.
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 /**
  * Numbers that describe the robot. Change them here, not scattered through the code.
@@ -29,7 +29,7 @@ public final class Constants {
     public static final DCMotor kMotor = DCMotor.getKrakenX60(2);
     public static final double kGearing = 10.0; // 10 motor turns per drum turn
     public static final double kCarriageMassKg = 6.0;
-    public static final double kDrumRadiusMeters = Units.inchesToMeters(1.0);
+    public static final double kDrumRadiusMeters = UnitConversions.inchesToMeters(1.0);
     public static final double kMinHeightMeters = 0.0;
     public static final double kMaxHeightMeters = 1.25;
 
@@ -65,12 +65,12 @@ public final class Constants {
     public static final double kGearing = 60.0;
     public static final double kLengthMeters = 0.5;
     public static final double kMassKg = 2.0;
-    public static final double kMinAngleRadians = Units.degreesToRadians(-75.0);
-    public static final double kMaxAngleRadians = Units.degreesToRadians(90.0);
+    public static final double kMinAngleRadians = UnitConversions.degreesToRadians(-75.0);
+    public static final double kMaxAngleRadians = UnitConversions.degreesToRadians(90.0);
 
-    public static final double kMaxVelocityRadiansPerSecond = Units.degreesToRadians(180.0);
+    public static final double kMaxVelocityRadiansPerSecond = UnitConversions.degreesToRadians(180.0);
     public static final double kMaxAccelerationRadiansPerSecondSquared =
-        Units.degreesToRadians(360.0);
+        UnitConversions.degreesToRadians(360.0);
 
     /** Feedback: volts per radian of error from the profile. */
     public static final double kP = 20.0;

@@ -24,7 +24,7 @@ import org.wpilib.framework.RobotBase;
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.math.controller.ProfiledPIDController;
 import org.wpilib.math.trajectory.TrapezoidProfile;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.simulation.SingleJointedArmSim;
 import org.wpilib.telemetry.Telemetry;
 
@@ -59,7 +59,7 @@ public class Arm implements Mechanism {
   private double volts = 0.0;
 
   public Arm() {
-    controller.setTolerance(Units.degreesToRadians(2.0));
+    controller.setTolerance(UnitConversions.degreesToRadians(2.0));
     controller.reset(getAngleRadians());
     controller.setGoal(getAngleRadians());
     setDefaultCommand(hold());
@@ -79,7 +79,7 @@ public class Arm implements Mechanism {
   /** A command that turns to {@code degrees} and finishes when it gets there. */
   public Command moveTo(double degrees) {
     double goal =
-        Math.clamp(Units.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
+        Math.clamp(UnitConversions.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
     return run(coroutine -> {
           controller.setGoal(goal);
           do {
@@ -117,10 +117,10 @@ public class Arm implements Mechanism {
       volts = 0.0;
     }
 
-    Telemetry.log("Arm/AngleDegrees", Units.radiansToDegrees(angle));
+    Telemetry.log("Arm/AngleDegrees", UnitConversions.radiansToDegrees(angle));
     Telemetry.log(
-        "Arm/SetpointDegrees", Units.radiansToDegrees(controller.getSetpoint().position));
-    Telemetry.log("Arm/GoalDegrees", Units.radiansToDegrees(controller.getGoal().position));
+        "Arm/SetpointDegrees", UnitConversions.radiansToDegrees(controller.getSetpoint().position));
+    Telemetry.log("Arm/GoalDegrees", UnitConversions.radiansToDegrees(controller.getGoal().position));
     Telemetry.log("Arm/Volts", volts);
 
     if (RobotBase.isSimulation()) {

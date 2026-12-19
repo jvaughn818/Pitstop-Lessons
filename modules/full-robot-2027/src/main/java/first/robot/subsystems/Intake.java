@@ -48,11 +48,11 @@ public class Intake extends SubsystemBase {
 
   // The rollers' physics model: a motor spinning a light load. They take a moment to spin up.
   // A motor turning a load is the same model as a jointed arm without gravity.
-  // Changed in 2027: Models.singleJointedArmFromPhysicalConstants() (was
+  // Changed in 2027: Models.angularPositionFromPhysicalConstants() (was
   // LinearSystemId.createDCMotorSystem()).
   private final DCMotorSim rollerSim =
       new DCMotorSim(
-          Models.singleJointedArmFromPhysicalConstants(kMotor, kMomentOfInertia, kGearing),
+          Models.angularPositionFromPhysicalConstants(kMotor, kMomentOfInertia, kGearing),
           kMotor);
 
   private double volts = 0.0;

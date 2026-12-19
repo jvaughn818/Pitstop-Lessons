@@ -9,7 +9,7 @@ import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Transform2d;
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 /**
  * Every number that describes the robot, the simulated world and the camera, in one place. Change
@@ -27,12 +27,12 @@ public final class Constants {
     private Drive() {}
 
     /** Distance between the left and right wheels. */
-    public static final double kTrackWidthMeters = Units.inchesToMeters(22.75);
+    public static final double kTrackWidthMeters = UnitConversions.inchesToMeters(22.75);
 
     /** Distance between the front and back wheels. */
-    public static final double kWheelBaseMeters = Units.inchesToMeters(22.75);
+    public static final double kWheelBaseMeters = UnitConversions.inchesToMeters(22.75);
 
-    public static final double kWheelRadiusMeters = Units.inchesToMeters(2.0);
+    public static final double kWheelRadiusMeters = UnitConversions.inchesToMeters(2.0);
 
     /** Motor turns per wheel turn (a common "L2" swerve gearing). */
     public static final double kDriveGearRatio = 6.75;

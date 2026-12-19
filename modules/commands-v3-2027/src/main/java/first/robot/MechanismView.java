@@ -3,7 +3,7 @@
 
 package first.robot;
 
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
@@ -50,7 +50,7 @@ public class MechanismView {
     elevator.setLength(kBaseHeightMeters + elevatorMechanism.getHeightMeters());
     // The elevator points straight up (90 degrees), so the arm's angle from horizontal is
     // 90 degrees less relative to it.
-    arm.setAngle(Units.radiansToDegrees(armMechanism.getAngleRadians()) - 90.0);
+    arm.setAngle(UnitConversions.radiansToDegrees(armMechanism.getAngleRadians()) - 90.0);
     // Changed in 2027: logged every loop with Telemetry.log(), under /Telemetry/Mechanism
     // (2026 published it once with SmartDashboard.putData()).
     Telemetry.log("Mechanism", mechanism);

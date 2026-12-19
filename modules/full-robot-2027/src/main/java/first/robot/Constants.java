@@ -9,7 +9,7 @@ package first.robot;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 /**
  * Every number that describes the robot, in one place. Change them here, not scattered through the
@@ -31,12 +31,12 @@ public final class Constants {
     private Drive() {}
 
     /** Distance between the left and right wheels. */
-    public static final double kTrackWidthMeters = Units.inchesToMeters(22.75);
+    public static final double kTrackWidthMeters = UnitConversions.inchesToMeters(22.75);
 
     /** Distance between the front and back wheels. */
-    public static final double kWheelBaseMeters = Units.inchesToMeters(22.75);
+    public static final double kWheelBaseMeters = UnitConversions.inchesToMeters(22.75);
 
-    public static final double kWheelRadiusMeters = Units.inchesToMeters(2.0);
+    public static final double kWheelRadiusMeters = UnitConversions.inchesToMeters(2.0);
 
     /** Motor turns per wheel turn (a common "L2" swerve gearing). */
     public static final double kDriveGearRatio = 6.75;
@@ -87,7 +87,7 @@ public final class Constants {
     // Motor turns per drum turn.
     public static final double kGearing = 10.0;
     public static final double kCarriageMassKg = 6.0;
-    public static final double kDrumRadiusMeters = Units.inchesToMeters(1.0);
+    public static final double kDrumRadiusMeters = UnitConversions.inchesToMeters(1.0);
     public static final double kMinHeightMeters = 0.0;
     public static final double kMaxHeightMeters = 1.25;
 
@@ -124,13 +124,13 @@ public final class Constants {
     public static final double kLengthMeters = 0.5;
     public static final double kMassKg = 2.0;
     // The hard stops: -75 deg (hanging down) to 90 deg (straight up).
-    public static final double kMinAngleRadians = Units.degreesToRadians(-75.0);
-    public static final double kMaxAngleRadians = Units.degreesToRadians(90.0);
+    public static final double kMinAngleRadians = UnitConversions.degreesToRadians(-75.0);
+    public static final double kMaxAngleRadians = UnitConversions.degreesToRadians(90.0);
 
     // Half a turn per second, at most; full speed after half a second of speeding up.
-    public static final double kMaxVelocityRadiansPerSecond = Units.degreesToRadians(180.0);
+    public static final double kMaxVelocityRadiansPerSecond = UnitConversions.degreesToRadians(180.0);
     public static final double kMaxAccelerationRadiansPerSecondSquared =
-        Units.degreesToRadians(360.0);
+        UnitConversions.degreesToRadians(360.0);
 
     /** Feedback: volts per radian of error from the profile. */
     public static final double kP = 20.0;

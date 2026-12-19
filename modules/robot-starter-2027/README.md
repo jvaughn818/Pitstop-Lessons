@@ -7,8 +7,8 @@ controller. It runs on **Java 25** and uses WPILib's built-in `Telemetry`
 logging and `Selectable` autonomous chooser. This is your starting point for
 writing 2027 robot code that runs in simulation.
 
-> WPILib 2027 is still in alpha (this project uses `2027.0.0-alpha-8`). APIs may
-> change before the season release.
+> WPILib 2027 is in beta (this project uses `2027.1-1.0-beta`, Beta 1). APIs may
+> still change before the season release.
 
 ## What you'll learn
 
@@ -77,8 +77,8 @@ forward 2 m", "raise the arm"), or here, just prints a message
 button. Every 20 ms, `Robot.robotPeriodic()` runs the **CommandScheduler**,
 which calls each subsystem's `periodic()`, starts commands whose triggers
 fired, and runs one step of each running command. When Auto is enabled,
-`Robot.autonomousInit()` asks `RobotContainer` for the chosen routine and
-schedules it; `autonomousExit()` cancels it when Auto ends.
+`Robot.autonomousStart()` asks `RobotContainer` for the chosen routine and
+schedules it; `autonomousEnd()` cancels it when Auto ends.
 
 ### The loop
 
@@ -125,7 +125,7 @@ Search for it to see them all side by side with what 2026 used.
 | `Logger.recordOutput("Counter", value)` | `Telemetry.log("Counter", value)`, under `/Telemetry/` |
 | `SendableChooser` + `SmartDashboard.putData` | `Selectable` + `Tunables.publish`; `addDefault` / `add` (were `setDefaultOption` / `addOption`) |
 | Scheduler run at the top of `RobotContainer.robotPeriodic()` | Scheduler run in `Robot.robotPeriodic()` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` / `utilityPeriodic()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` / `utilityPeriodic()` |
 
 The 2026 starter has no auto chooser; this one adds it. The ideas (the loop,
 subsystems, commands, logging) are exactly the same.

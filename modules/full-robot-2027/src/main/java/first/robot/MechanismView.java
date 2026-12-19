@@ -9,7 +9,7 @@ import first.robot.subsystems.Intake;
 // Changed in 2027: Mechanism2d and its parts are in org.wpilib.smartdashboard (was
 // edu.wpi.first.wpilibj.smartdashboard), Color8Bit in org.wpilib.util, Units in
 // org.wpilib.math.util.
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
@@ -60,7 +60,7 @@ public class MechanismView {
     elevator.setLength(kBaseHeightMeters + elevatorSubsystem.getHeightMeters());
     // The elevator points straight up (90 degrees), so the arm's angle from horizontal is
     // 90 degrees less relative to it.
-    arm.setAngle(Units.radiansToDegrees(armSubsystem.getAngleRadians()) - 90.0);
+    arm.setAngle(UnitConversions.radiansToDegrees(armSubsystem.getAngleRadians()) - 90.0);
     intake.setColor(intakeSubsystem.hasPiece() ? kHoldingColor : kEmptyColor);
     // Changed in 2027: logged every loop with Telemetry.log(), under /Telemetry/Mechanism
     // (2026 published it once with SmartDashboard.putData()).

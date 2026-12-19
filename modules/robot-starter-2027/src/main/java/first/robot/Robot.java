@@ -27,7 +27,7 @@ import org.wpilib.framework.TimedRobot;
 public class Robot extends TimedRobot {
   private final RobotContainer robotContainer;
 
-  // The autonomous routine that is running, kept so autonomousExit() can stop it.
+  // The autonomous routine that is running, kept so autonomousEnd() can stop it.
   private Command autonomousCommand;
 
   public Robot() {
@@ -52,7 +52,7 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousInit() {
+  public void autonomousStart() {
     // Runs whichever routine is selected in the Driver Station's Auto tab. Scheduling only hands
     // the command to the scheduler; it actually runs a step at a time in robotPeriodic().
     autonomousCommand = robotContainer.getAutonomousCommand();
@@ -62,7 +62,7 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousExit() {
+  public void autonomousEnd() {
     // Auto is over (disabled, or the driver switched mode): stop the routine if it is still going,
     // so it doesn't keep moving the robot in Teleop.
     if (autonomousCommand != null) {
@@ -70,9 +70,9 @@ public class Robot extends TimedRobot {
     }
   }
 
-  // Changed in 2027: Test mode is called Utility mode, so testInit() became utilityInit().
+  // Changed in 2027: Test mode is called Utility mode, so testInit() became utilityStart().
   @Override
-  public void utilityInit() {
+  public void utilityStart() {
     // Utility mode (called Test mode before 2027) starts with no commands running.
     CommandScheduler.getInstance().cancelAll();
   }

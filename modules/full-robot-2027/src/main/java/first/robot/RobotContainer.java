@@ -42,7 +42,7 @@ import org.wpilib.math.trajectory.DrivetrainSplineTrajectory;
 import org.wpilib.math.trajectory.DrivetrainSplineTrajectoryGenerator;
 import org.wpilib.math.trajectory.TrajectoryConfig;
 import org.wpilib.math.util.MathUtil;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 // Changed in 2027: Selectable and Tunables replace SendableChooser and SmartDashboard for the
 // auto chooser.
 import org.wpilib.tunable.Selectable;
@@ -113,15 +113,15 @@ public class RobotContainer {
   // and the arm within 10 degrees of its intake angle. The arm reports radians, so convert.
   private boolean atIntakePosition() {
     return elevator.getHeightMeters() < kIntakeHeightMeters + 0.05
-        && Math.abs(arm.getAngleRadians() - Units.degreesToRadians(kIntakeArmDegrees))
-            < Units.degreesToRadians(10.0);
+        && Math.abs(arm.getAngleRadians() - UnitConversions.degreesToRadians(kIntakeArmDegrees))
+            < UnitConversions.degreesToRadians(10.0);
   }
 
   // Raised enough to score: within 10 cm of the score height, and the arm no more than 10 degrees
   // short of its score angle.
   private boolean atScorePosition() {
     return elevator.getHeightMeters() > kScoreHeightMeters - 0.1
-        && arm.getAngleRadians() > Units.degreesToRadians(kScoreArmDegrees - 10.0);
+        && arm.getAngleRadians() > UnitConversions.degreesToRadians(kScoreArmDegrees - 10.0);
   }
 
   // ---------------------------------------------------------------------------------------------

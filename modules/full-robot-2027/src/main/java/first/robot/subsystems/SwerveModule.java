@@ -37,15 +37,15 @@ public class SwerveModule {
   // Physics models for the two motors. A motor turning a load is the same model as a jointed arm
   // without gravity. The numbers are the moment of inertia (how hard the wheel and the module are
   // to spin up) in kg*m^2, and the gear ratio.
-  // Changed in 2027: Models.singleJointedArmFromPhysicalConstants() (was
+  // Changed in 2027: Models.angularPositionFromPhysicalConstants() (was
   // LinearSystemId.createDCMotorSystem()).
   private final DCMotorSim driveSim =
       new DCMotorSim(
-          Models.singleJointedArmFromPhysicalConstants(kDriveMotor, 0.025, kDriveGearRatio),
+          Models.angularPositionFromPhysicalConstants(kDriveMotor, 0.025, kDriveGearRatio),
           kDriveMotor);
   private final DCMotorSim steerSim =
       new DCMotorSim(
-          Models.singleJointedArmFromPhysicalConstants(kSteerMotor, 0.004, kSteerGearRatio),
+          Models.angularPositionFromPhysicalConstants(kSteerMotor, 0.004, kSteerGearRatio),
           kSteerMotor);
 
   // Feedback controllers. Drive: volts per (m/s) of speed error. Steer: volts per radian of angle

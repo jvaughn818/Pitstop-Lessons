@@ -121,7 +121,7 @@ public class RobotContainer {
 
     // Commands v3: the auto starts from a trigger, like a button. While the robot is enabled in
     // Auto, run whichever routine is picked; leaving Auto cancels it. (v2 did this by hand in
-    // Robot.autonomousInit() and teleopInit().)
+    // Robot.autonomousStart() and teleopStart().)
     RobotModeTriggers.autonomous()
         .whileTrue(
             Command.noRequirements(coroutine -> coroutine.await(autoChooser.getSelected()))

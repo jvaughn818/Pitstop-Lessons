@@ -1,10 +1,12 @@
 # What's new in WPILib 2027 (SystemCore)
 
 > For developers who know 2026 robot code: what changes for you in 2027, in
-> calls and project structure. **As of WPILib 2027.0.0-alpha-8 (November
-> 2026).** WPILib 2027 is in alpha, so names can still change; Pitstop updates
-> this page as WPILib releases. Every change listed here is used in a
+> calls and project structure. **As of WPILib 2027 Beta 1 (`2027.1-1.0-beta`,
+> December 2026).** WPILib 2027 is in beta, so names can still change; Pitstop
+> updates this page as WPILib releases. Every change listed here is used in a
 > Pitstop lesson, named in each section, which builds and runs in simulation.
+> The lessons that use vendor libraries (PathPlannerLib, Phoenix 6, REVLib and
+> AdvantageKit) stay on alpha 8 until those libraries have Beta 1 builds.
 
 ## At a glance
 
@@ -21,19 +23,22 @@
 - **Math renames:** `ChassisSpeeds` → `ChassisVelocities`,
   `SwerveModuleState` → `SwerveModuleVelocity`, unit suffixes dropped from
   getters, and `Math.clamp` instead of `MathUtil.clamp`.
-- **Test mode is Utility mode** (`utilityInit()`).
+- **Mode functions start and end:** `autonomousInit()` is
+  `autonomousStart()` and `autonomousExit()` is `autonomousEnd()` (likewise
+  for teleop, disabled and simulation), and **Test mode is Utility mode**
+  (`utilityStart()`).
 
 ## Project and build
 
 | 2026 | 2027 |
 |------|------|
-| roboRIO | SystemCore (`systemcore` deploy target) |
+| roboRIO | SystemCore (`systemcore` deploy target, `getTargetTypeClass('Systemcore')`) |
 | Java 17, Gradle 8.11 | Java 25, Gradle 9.4.1 |
-| `id "edu.wpi.first.GradleRIO"` | `id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"` |
-| `projectYear` `2026` | `projectYear` `2027_alpha7` (`.wpilib/wpilib_preferences.json`) |
+| `id "edu.wpi.first.GradleRIO"` | `id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"` |
+| `projectYear` `2026` | `projectVersion` `2027.1-1` (`.wpilib/wpilib_preferences.json`) |
 | `frc.robot.Main` | `first.Main`; the rest of the code in `first.robot` |
 | `vendordeps/WPILibNewCommands.json` | `vendordeps/CommandsV2.json` |
-| Vendordeps from the 2026 vendor-json-repo | the `2027_alpha7` bundle |
+| Vendordeps from the 2026 vendor-json-repo | 2027 builds, which declare `"wpilibVersion": "2027.1-1"` (alpha builds: `"wpilibYear": "2027_alpha7"`) |
 
 Main now imports `Robot`, because they're in different packages.
 
@@ -50,7 +55,7 @@ Nearly every import changes. The usual moves:
 | `edu.wpi.first.wpilibj2.command.button.*` | `org.wpilib.command2.button.*` |
 | `edu.wpi.first.math.geometry.*`, `kinematics.*` | `org.wpilib.math.geometry.*`, `org.wpilib.math.kinematics.*` |
 | `edu.wpi.first.math.MathUtil` | `org.wpilib.math.util.MathUtil` |
-| `edu.wpi.first.math.util.Units` | `org.wpilib.math.util.Units` |
+| `edu.wpi.first.math.util.Units` | `org.wpilib.math.util.UnitConversions` (`Units` before Beta 1) |
 | `edu.wpi.first.math.system.plant.DCMotor` | `org.wpilib.math.system.DCMotor` |
 | `edu.wpi.first.math.Matrix`, `VecBuilder` | `org.wpilib.math.linalg.Matrix`, `VecBuilder` |
 | `edu.wpi.first.wpilibj.Timer` | `org.wpilib.system.Timer` |
@@ -65,7 +70,9 @@ Nearly every import changes. The usual moves:
 
 | 2026 | 2027 |
 |------|------|
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| `autonomousInit()`, `teleopInit()`, `disabledInit()`, `simulationInit()` | `autonomousStart()`, `teleopStart()`, `disabledStart()`, `simulationStart()` |
+| `autonomousExit()`, `teleopExit()`, `disabledExit()` | `autonomousEnd()`, `teleopEnd()`, `disabledEnd()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 | `DriverStation.isDisabled()` | `RobotState.isDisabled()` (`org.wpilib.driverstation`) |
 | `DriverStation.reportError(...)` | `DriverStationErrors.reportError(...)` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
@@ -103,9 +110,9 @@ differently:
 | `Commands.sequence(a, b)` | `Command.sequence(a, b).named("...")`, or `coroutine.await(a); coroutine.await(b);` |
 | `withName(...)` optional | `named(...)` required on every command |
 | `CommandScheduler.getInstance().run()` | `Scheduler.getDefault().run()` |
-| Auto in `autonomousInit()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
+| Auto in `autonomousStart()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
 
-v3's API is still changing from alpha to alpha, so **Pitstop's 2027 lessons
+v3's API is still changing from release to release, so **Pitstop's 2027 lessons
 use Commands v2**, the library a ported 2026 project uses. We'll move the
 lessons to Commands v3 once its API settles. To try it now,
 [Commands v3 (2027)](lesson:commands-v3-2027) rewrites the Mechanisms lesson
@@ -167,12 +174,12 @@ See [Motor Controllers (2027)](lesson:motor-controllers-2027).
 | `pose.exp(twist)` | `pose.plus(twist.exp())` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `Kt`, `R`, `Kv` (same units) |
-| `LinearSystemId.create...` | `Models....` (for example `Models.singleJointedArmFromPhysicalConstants`) |
+| `LinearSystemId.create...` | `Models....` (for example `Models.angularPositionFromPhysicalConstants`; `singleJointedArmFromPhysicalConstants` before Beta 1) |
 | `Trajectory`, `TrajectoryGenerator.generateTrajectory()` | `DrivetrainSplineTrajectory`, `DrivetrainSplineTrajectoryGenerator.generate()` |
 | `trajectory.sample(t).poseMeters`, `getTotalTimeSeconds()` | `trajectory.sampleAt(t).pose`, `duration()` |
 | `ElevatorSim.getPositionMeters()`, `SingleJointedArmSim.getAngleRads()` | `getPosition()`, `getAngle()` |
 | `DCMotorSim.getAngularPositionRad()`, `getAngularVelocityRadPerSec()` | `getAngularPosition()`, `getAngularVelocity()` |
-| `sim.getCurrentDrawAmps()` | `getCurrentDraw()` |
+| `sim.getCurrentDrawAmps()` | `getMotorCurrent()` and `getSupplyCurrent()` (`getCurrentDraw()` before Beta 1) |
 
 Units didn't change: the suffixes went, the meters and radians stayed.
 
@@ -193,7 +200,8 @@ See [Vision (2027)](lesson:vision-2027) and
 ## Vendor libraries
 
 Checked against the vendor-json-repo's `2027_alpha7` bundle by building and
-running each in simulation:
+running each in simulation. None has a Beta 1 build yet, so the lessons that
+use them are still on alpha 8:
 
 | Library | 2027 build | Status |
 |---------|------------|--------|
@@ -209,7 +217,7 @@ See [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027) and
 ## Moving a 2026 project
 
 1. Update `build.gradle` (plugin id and version, Java 25), the Gradle wrapper
-   (9.4.1) and `projectYear`. Starting from
+   (9.4.1) and `projectYear` (now `projectVersion`). Starting from
    [Robot Starter (2027)](lesson:robot-starter-2027)'s files is easiest.
 2. Move `frc/robot` to `first/robot` and change `Main`'s package to `first`.
 3. Swap `WPILibNewCommands.json` for `CommandsV2.json`, and each vendordep for

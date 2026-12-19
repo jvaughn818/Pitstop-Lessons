@@ -6,8 +6,8 @@ A simulated **swerve drivetrain** you can drive around the field from the
 Pitstop Driver Station. It uses only WPILib 2027: four simulated modules,
 kinematics, odometry, and three autonomous routines. It runs on **Java 25**.
 
-> WPILib 2027 is still in alpha (this project uses `2027.0.0-alpha-8`). APIs may
-> change before the season release.
+> WPILib 2027 is in beta (this project uses `2027.1-1.0-beta`, Beta 1). APIs may
+> still change before the season release.
 
 ## What you'll learn
 
@@ -183,7 +183,7 @@ Search for it to see them all side by side with what 2026 used.
 | `desaturateWheelSpeeds()` changes the array | `desaturateWheelVelocities()` returns it |
 | `state.optimize(angle)`; `state.cosineScale(angle)` change the state | `velocity.optimize(angle).cosineScale(angle)` returns a new one |
 | `odometry.getPoseMeters()` | `odometry.getPose()` |
-| `LinearSystemId.createDCMotorSystem(...)` | `Models.singleJointedArmFromPhysicalConstants(...)` |
+| `LinearSystemId.createDCMotorSystem(...)` | `Models.angularPositionFromPhysicalConstants(...)` |
 | `DCMotor.KvRadPerSecPerVolt` | `DCMotor.Kv` |
 | `getAngularPositionRad()`, `getAngularVelocityRadPerSec()` | `getAngularPosition()`, `getAngularVelocity()` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
@@ -192,7 +192,7 @@ Search for it to see them all side by side with what 2026 used.
 | `MeasuredStates` / `DesiredStates` as structs | `MeasuredVelocities` / `DesiredVelocities` structs, plus `MeasuredStates` / `DesiredStates` number arrays for AdvantageScope |
 | `SendableChooser` + `SmartDashboard.putData` | `Selectable` + `Tunables.publish`; `addDefault` / `add` |
 | Lesson names: `setModuleStates`, `getState`, `setDesiredState`, `getVelocityMetersPerSecond`, `xMetersPerSecond` ... | `setModuleVelocities`, `getVelocity`, `setDesiredVelocity`, `getWheelVelocity`, `vx` ... |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 
 The ideas (kinematics, module states, field-relative driving, odometry) are
 exactly the same.

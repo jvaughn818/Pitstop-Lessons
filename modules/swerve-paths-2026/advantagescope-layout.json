@@ -1,5 +1,5 @@
 {
-	"version": "26.0.2",
+	"version": "27.0.0-beta-1",
 	"hubs": [
 		{
 			"x": 0,
@@ -72,7 +72,7 @@
 							"controller": {
 								"sources": [
 									{
-										"type": "states",
+										"type": "moduleVelocities",
 										"logKey": "NT:/Drivetrain/MeasuredStates",
 										"logType": "SwerveModuleState[]",
 										"visible": true,
@@ -82,7 +82,7 @@
 										}
 									},
 									{
-										"type": "states",
+										"type": "moduleVelocities",
 										"logKey": "NT:/Drivetrain/DesiredStates",
 										"logType": "SwerveModuleState[]",
 										"visible": true,
@@ -92,7 +92,7 @@
 										}
 									},
 									{
-										"type": "chassisSpeeds",
+										"type": "robotVelocities",
 										"logKey": "NT:/Drivetrain/ChassisSpeeds",
 										"logType": "ChassisSpeeds",
 										"visible": true,

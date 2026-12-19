@@ -7,7 +7,7 @@ pluginManagement {
         // Local WPILib install lookup retained for non-container dev convenience.
         // In Pitstop the plugin comes from the Gradle Plugin Portal and WPILib
         // artifacts from frcmaven (GradleRIO adds those repositories itself).
-        String wpilibYear = '2027_alpha7'
+        String wpilibYear = '2027'
         File wpilibHome
         def os = OperatingSystem.current()
         if (os.isWindows()) {

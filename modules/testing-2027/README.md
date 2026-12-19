@@ -6,7 +6,7 @@
 robot misbehave. **Tests** find it before: small pieces of code that run your
 robot code and check the answers, every time you build. This lesson uses
 **JUnit 5**, which WPILib projects already include. It runs on **Java 25**
-and WPILib 2027 (still in alpha).
+and WPILib 2027 (in beta).
 
 The robot is the elevator and arm from the Mechanisms lesson, plus a small
 `util/DriverInput` class with joystick helpers that a drive team asked for.
@@ -187,7 +187,7 @@ Search for it to see them all side by side with what 2026 used.
 | `sim.getPositionMeters()`, `getAngleRads()` | `sim.getPosition()`, `getAngle()` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `DCMotor.Kt`, `R`, `Kv` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 | `edu.wpi.first.hal.HAL`, `edu.wpi.first.wpilibj.simulation` (tests) | `org.wpilib.hardware.hal.HAL`, `org.wpilib.simulation` |
 | `HAL.initialize(500, 0)` (tests) | `HAL.initialize()` |
 

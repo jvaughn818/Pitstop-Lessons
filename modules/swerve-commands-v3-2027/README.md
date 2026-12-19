@@ -9,8 +9,8 @@ written changes. Read the two projects side by side to see the difference. It
 runs on **Java 25**.
 
 > **Commands v3 is still changing.** It is new in WPILib 2027, and its API is
-> still changing from one alpha to the next. This lesson is a first look,
-> built on WPILib 2027 alpha 8. Pitstop's other 2027 lessons use **Commands
+> still changing from one release to the next. This lesson is a first look,
+> built on WPILib 2027 Beta 1. Pitstop's other 2027 lessons use **Commands
 > v2**, the library teams know from 2026. We'll move lessons to Commands v3
 > once its API settles.
 
@@ -23,7 +23,7 @@ runs on **Java 25**.
   `while` loop and `coroutine.yield()`.
 - How to build autos both ways: from pieces with `Command.sequence(...)`, and
   as a list of steps with `await(...)` and a `for` loop.
-- How to start the auto from a **trigger** instead of `autonomousInit()`.
+- How to start the auto from a **trigger** instead of `autonomousStart()`.
 
 The swerve ideas themselves (kinematics, module states, field-relative
 driving, odometry) are explained in the **Swerve Drive (2027)** lesson and in
@@ -43,7 +43,7 @@ the comments in `mechanisms/Drivetrain.java` and `SwerveModule.java`.
 | `withName("...")` is optional | Every command gets a name: `.named("...")` |
 | `Commands.sequence(...)` | `Command.sequence(...)`, or write the steps out with `await(...)` |
 | `CommandScheduler.getInstance().run()` | `Scheduler.getDefault().run()` |
-| Auto started in `autonomousInit()`, cancelled in `teleopInit()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
+| Auto started in `autonomousStart()`, cancelled in `teleopStart()` | `RobotModeTriggers.autonomous().whileTrue(...)` |
 | `asProxy()` so an auto can run twice | Not needed: a command can run again once it has finished |
 
 The two libraries can't be in the same project: a robot uses one or the

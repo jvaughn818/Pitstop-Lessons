@@ -45,7 +45,7 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousInit() {
+  public void autonomousStart() {
     // Start whichever path was picked in the Driver Station's Auto tab.
     autonomousCommand = robotContainer.getAutonomousCommand();
     if (autonomousCommand != null) {
@@ -65,7 +65,7 @@ public class Robot extends TimedRobot {
   public void teleopPeriodic() {}
 
   @Override
-  public void teleopInit() {
+  public void teleopStart() {
     // Stop the autonomous routine when the driver takes over. The drivetrain's default command
     // (joystick driving) then starts again on its own.
     if (autonomousCommand != null) {
@@ -73,9 +73,9 @@ public class Robot extends TimedRobot {
     }
   }
 
-  // Changed in 2027: Utility mode and utilityInit() (was Test mode and testInit()).
+  // Changed in 2027: Utility mode and utilityStart() (was Test mode and testInit()).
   @Override
-  public void utilityInit() {
+  public void utilityStart() {
     // Utility mode (called Test mode before 2027) starts with no commands running.
     CommandScheduler.getInstance().cancelAll();
   }

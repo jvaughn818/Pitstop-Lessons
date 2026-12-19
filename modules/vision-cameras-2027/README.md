@@ -13,8 +13,8 @@ The cameras are simulated, so this lesson needs no extra libraries. On a real
 robot each one would be a Limelight or a PhotonVision camera, and the rest of
 the code stays the same. It runs on **Java 25**.
 
-> WPILib 2027 is still in alpha (this project uses `2027.0.0-alpha-8`). APIs may
-> change before the season release.
+> WPILib 2027 is in beta (this project uses `2027.1-1.0-beta`, Beta 1). APIs may
+> still change before the season release.
 
 ## What you'll learn
 
@@ -199,14 +199,14 @@ comment, the same as in Vision (2027):
 | Parameters `xMetersPerSecond`, `xMps`, ... | `vx`, `vy`, `omega` |
 | `odometry.getPoseMeters()` | `odometry.getPose()` |
 | `truePose.exp(twist)` | `truePose.plus(twist.exp())` |
-| `LinearSystemId.createDCMotorSystem` | `Models.singleJointedArmFromPhysicalConstants` |
+| `LinearSystemId.createDCMotorSystem` | `Models.angularPositionFromPhysicalConstants` |
 | `getAngularPositionRad()`, `getAngularVelocityRadPerSec()` | `getAngularPosition()`, `getAngularVelocity()` |
 | `DCMotor.KvRadPerSecPerVolt` | `DCMotor.Kv` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
 | `Rotation2d.kZero` | `Rotation2d.ZERO` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
 | `SwerveModuleState` structs read by AdvantageScope's Swerve tab | also logged as `[angle, speed, ...]` arrays (`toAngleSpeedArray`) |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 
 The ideas (odometry, cameras, transforms, the pose estimator, standard
 deviations) are exactly the same in both years.

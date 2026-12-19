@@ -6,7 +6,7 @@
 someone has been changing the code and three things are broken. You'll find
 each one with a different tool: the console's stack trace, breakpoints, and a
 conditional breakpoint. These are the tools you'll reach for when a real robot
-misbehaves. It runs on **Java 25** and WPILib 2027 (still in alpha).
+misbehaves. It runs on **Java 25** and WPILib 2027 (in beta).
 
 Every bug is one or two lines. Try to find each one with the tool it
 suggests before reading the answers at the bottom.
@@ -215,7 +215,7 @@ Search for it to see them all side by side with what 2026 used.
 | `sim.getPositionMeters()`, `getAngleRads()` | `sim.getPosition()`, `getAngle()` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `DCMotor.Kt`, `R`, `Kv` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 
 The ideas (subsystems, commands, the debugger) are exactly the same.
 

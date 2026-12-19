@@ -11,7 +11,7 @@ import org.wpilib.framework.TimedRobot;
 /**
  * The robot's lifecycle. With Commands v3 this class is even smaller than with v2: it runs the
  * scheduler every 20 ms, and the auto starts from a trigger in {@link RobotContainer}, so there
- * is no autonomousInit() or teleopInit() to write.
+ * is no autonomousStart() or teleopStart() to write.
  *
  * <p>WPILib's own Commands v3 template uses {@code OpModeRobot} and op modes picked in the Driver
  * Station. Pitstop's Driver Station doesn't pick op modes yet, so this lesson uses {@link

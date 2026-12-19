@@ -6,7 +6,7 @@
 swerve drivetrain, the elevator and arm, and a new **intake** that picks up
 game pieces. Autonomous routines drive paths, pick up pieces and score them,
 and you can play the same game yourself in Teleop. It runs on **Java 25** and
-WPILib 2027 (still in alpha).
+WPILib 2027 (in beta).
 
 ## What you'll learn
 
@@ -202,11 +202,11 @@ the same; the 2027 changes from lessons 1 to 3 all apply.
 | `drive(xMetersPerSecond, yMetersPerSecond, omegaRadiansPerSecond, ...)` | `drive(vx, vy, omega, ...)` |
 | Drivetrain telemetry `MeasuredStates`, `DesiredStates`, `ChassisSpeeds` | `MeasuredVelocities`, `DesiredVelocities`, `ChassisVelocities` (plus `MeasuredStates` / `DesiredStates` arrays for AdvantageScope's Swerve tab) |
 | `odometry.getPoseMeters()` | `odometry.getPose()` |
-| `LinearSystemId.createDCMotorSystem` | `Models.singleJointedArmFromPhysicalConstants` |
+| `LinearSystemId.createDCMotorSystem` | `Models.angularPositionFromPhysicalConstants` |
 | `sim.getPositionMeters()`, `getAngleRads()`, `getAngularPositionRad()`, `getAngularVelocityRadPerSec()` | `getPosition()`, `getAngle()`, `getAngularPosition()`, `getAngularVelocity()` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `DCMotor.Kt`, `R`, `Kv` |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
 
 The ideas (subsystems, commands, composing them into game-piece actions) are
 exactly the same.
