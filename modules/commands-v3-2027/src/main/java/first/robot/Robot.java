@@ -14,8 +14,8 @@ import org.wpilib.framework.TimedRobot;
  * is no autonomousStart() or teleopStart() to write.
  *
  * <p>WPILib's own Commands v3 template uses {@code OpModeRobot} and op modes picked in the Driver
- * Station. Pitstop's Driver Station doesn't pick op modes yet, so this lesson uses {@link
- * TimedRobot}, which works with either command library.
+ * Station. This lesson keeps {@link TimedRobot}, like the Commands v2 lesson it rewrites, so
+ * the only thing that changes is the command library.
  */
 public class Robot extends TimedRobot {
   private final RobotContainer robotContainer;

@@ -118,9 +118,10 @@ lessons to Commands v3 once its API settles. To try it now,
 [Commands v3 (2027)](lesson:commands-v3-2027) rewrites the Mechanisms lesson
 with it, and
 [Swerve Drive with Commands v3 (2027)](lesson:swerve-commands-v3-2027) the
-Swerve Drive lesson. WPILib's own v3 template also uses op modes
-(`OpModeRobot`), which Pitstop's Driver Station doesn't select yet, so these
-lessons use `TimedRobot`.
+Swerve Drive lesson. Both keep `TimedRobot`, so only the command library
+changes. WPILib's own v3 template also uses op modes (`OpModeRobot`): each
+Teleop and Auto routine is its own class, picked from the **Op mode** list
+Pitstop's Driver Station shows for such a program.
 
 ## Telemetry and dashboards
 

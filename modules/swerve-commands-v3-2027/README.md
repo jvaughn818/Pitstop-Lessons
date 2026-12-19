@@ -171,6 +171,8 @@ v3:`**.
 
 WPILib's own Commands v3 template also uses `OpModeRobot`, where you write each
 Teleop and Auto routine as its own class and pick one in the Driver Station.
-Pitstop's Driver Station doesn't pick op modes yet, so this lesson uses
-`TimedRobot` with its Teleop, Auto and Utility modes, which works with either
-command library.
+This lesson keeps `TimedRobot`, with its Teleop, Auto and Utility modes and an
+auto picked in the Auto tab, so that the only thing that changes from the
+Commands v2 lesson is the command library. To try op modes, make a project from
+WPILib's Commands v3 template: when the robot program uses `OpModeRobot`,
+Pitstop's Driver Station shows an **Op mode** list under the mode buttons.
