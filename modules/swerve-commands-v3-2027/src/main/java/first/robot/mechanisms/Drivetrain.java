@@ -205,8 +205,12 @@ public class Drivetrain implements Mechanism {
    */
   public Command driveFor(double vx, double vy, double omega, double seconds) {
     // Commands v3: the whole command is one block of code. coroutine.yield() pauses it until the
-    // next 20 ms loop, so this reads as "drive, wait a loop, again, until the time is up, then
-    // stop". (v2 built the same thing from run(...).withTimeout(...).andThen(runOnce(...)).)
+    // next 20 ms loop, so this reads as "drive, wait a loop, again, until the time is up".
+    // (v2 built the same thing from run(...).withTimeout(...).andThen(runOnce(...)).)
+    //
+    // whenExited(this::stop) stops the wheels however the command ends: when the time is up,
+    // and also when it's cancelled partway, for example when Auto ends mid-drive. A stop() after
+    // the loop would only run in the first case.
     return run(coroutine -> {
           Timer timer = new Timer();
           timer.start();
@@ -214,8 +218,8 @@ public class Drivetrain implements Mechanism {
             drive(vx, vy, omega, true);
             coroutine.yield();
           }
-          stop();
         })
+        .whenExited(this::stop)
         .named(String.format("Drive (%.1f, %.1f, %.1f) for %.1f s", vx, vy, omega, seconds));
   }
 

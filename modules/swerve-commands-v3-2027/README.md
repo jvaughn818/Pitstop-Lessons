@@ -136,6 +136,13 @@ mechanism, just as v2 did.
 is enabled in Auto and cancels it when Auto ends. That command resets the pose
 to the starting spot, then `await`s the routine picked in the Auto tab.
 
+### Stopping however a command ends
+
+`driveFor` in `Drivetrain.java` stops the wheels in `.whenExited(this::stop)`,
+not after its loop. Code after the loop runs only when the time is up. A
+command can also be cancelled partway, for example when Auto ends mid-drive,
+and then the rest of its block never runs. `whenExited(...)` runs either way.
+
 ## Things to try
 
 - Add a "Drive a triangle" auto in `configureAutos()` in `RobotContainer.java`:
