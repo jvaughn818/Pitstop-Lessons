@@ -55,9 +55,11 @@ public final class Constants {
     // One full turn per second.
     public static final double kMaxAngularSpeedRadiansPerSecond = 2 * Math.PI;
 
-    /** Where the robot starts on the field (meters from the blue alliance corner). */
-    // Changed in 2027: Rotation2d.ZERO (was Rotation2d.kZero).
-    public static final Pose2d kStartingPose = new Pose2d(2.0, 4.0, Rotation2d.ZERO);
+    /** Where the robot starts on the field (meters from the field's center). */
+    // Changed in 2027: the field's origin is its center, +x toward the blue wall, so 2 m out from
+    // the blue wall, halfway across, facing red is (6.3, 0.0) at 180 degrees (was (2.0, 4.0) at
+    // 0 from the blue corner).
+    public static final Pose2d kStartingPose = new Pose2d(6.3, 0.0, Rotation2d.k180deg);
   }
 
   /** Autonomous paths: how fast they drive and how hard the follower corrects. */
@@ -187,11 +189,13 @@ public final class Constants {
     private Field() {}
 
     /** Where the robot stands to pick up a piece, facing the loading station. */
-    public static final Pose2d kPickupPose = new Pose2d(2.5, 1.5, Rotation2d.k180deg);
+    // Changed in 2027: in the field-centered coordinates (was (2.5, 1.5) at 180 degrees).
+    public static final Pose2d kPickupPose = new Pose2d(5.8, 2.5, Rotation2d.ZERO);
 
     // TRY IT: move the goal. The autos follow it, because their paths are built from this pose.
     /** Where the robot stands to score, facing the goal. */
-    public static final Pose2d kScoringPose = new Pose2d(5.0, 5.5, Rotation2d.ZERO);
+    // Changed in 2027: in the field-centered coordinates (was (5.0, 5.5) at 0 degrees).
+    public static final Pose2d kScoringPose = new Pose2d(3.3, -1.5, Rotation2d.k180deg);
 
     /** How close (meters) the robot has to be to one of those spots to use it. */
     public static final double kReachMeters = 0.5;

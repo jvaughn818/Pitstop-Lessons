@@ -12,6 +12,8 @@ import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchState;
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -87,7 +89,9 @@ public class Drivetrain extends SubsystemBase {
     // robot's own forward/left, because that is what the modules need.
     ChassisVelocities velocities = new ChassisVelocities(vx, vy, omega);
     if (fieldRelative) {
-      velocities = velocities.toRobotRelative(getPose().getRotation());
+      // Changed in 2027: forward is away from your own wall, which is the field's -x on blue.
+      // Subtracting driverForward() turns the driver's directions into the robot's in one step.
+      velocities = velocities.toRobotRelative(getPose().getRotation().minus(driverForward()));
     }
     // Corrects the small drift you get from driving and spinning at the same time.
     // Changed in 2027: velocities.discretize() and the fields vx, vy, omega (were
@@ -103,6 +107,17 @@ public class Drivetrain extends SubsystemBase {
     }
     // Changed in 2027: toSwerveModuleVelocities() (was toSwerveModuleStates()).
     setModuleVelocities(kinematics.toSwerveModuleVelocities(velocities));
+  }
+
+  /**
+   * Drive with x and y along the field itself (+x toward the blue wall), as a path gives them,
+   * whichever alliance you're on.
+   */
+  public void driveAlongField(double vx, double vy, double omega) {
+    // drive() turns the driver's directions by driverForward(). Turn the field's the other way
+    // first, so the two cancel out.
+    Translation2d driver = new Translation2d(vx, vy).rotateBy(driverForward().unaryMinus());
+    drive(driver.getX(), driver.getY(), omega, true);
   }
 
   /** Send each module its own speed and direction. */
@@ -172,7 +187,21 @@ public class Drivetrain extends SubsystemBase {
 
   /** Make the direction the robot faces now "forward" for field-relative driving. */
   public void resetHeading() {
-    resetPose(new Pose2d(getPose().getTranslation(), Rotation2d.ZERO));
+    resetPose(new Pose2d(getPose().getTranslation(), driverForward()));
+  }
+
+  /**
+   * The field heading that points away from your driver station wall: "forward" for the driver.
+   * The robot starts on the blue side facing this way.
+   */
+  // Changed in 2027: the field's origin is its center and +x points toward the blue wall (in 2026
+  // the origin was the blue corner and +x pointed toward red), so a blue driver's forward is the
+  // field's -x. MatchState.getAlliance() and Alliance.RED (were DriverStation.getAlliance() and
+  // DriverStation.Alliance.Red). Pitstop's Driver Station sets the alliance; with none, use blue.
+  public static Rotation2d driverForward() {
+    return MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED
+        ? Rotation2d.ZERO
+        : Rotation2d.k180deg;
   }
 
   private SwerveModulePosition[] getModulePositions() {

@@ -104,7 +104,7 @@ public class FollowPath extends Command {
     double omega = headingController.calculate(pose.getRotation().getRadians(), heading.getRadians());
 
     // true = field-relative: vx and vy are field directions, whichever way the robot is facing.
-    drivetrain.drive(vx, vy, omega, true);
+    drivetrain.driveAlongField(vx, vy, omega);
     // The green "ghost" in AdvantageScope: where the path is now, facing the heading we asked for.
     drivetrain.showPathTarget(new Pose2d(targetPose.getTranslation(), heading));
   }

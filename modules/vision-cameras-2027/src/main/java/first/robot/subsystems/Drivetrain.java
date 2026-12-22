@@ -16,6 +16,8 @@ import java.util.function.DoubleSupplier;
 // edu.wpi.first.wpilibj2.command), and TimedRobot is in org.wpilib.framework.
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchState;
 import org.wpilib.framework.TimedRobot;
 // Changed in 2027: math classes are in org.wpilib.math.* (was edu.wpi.first.math.*).
 import org.wpilib.math.estimator.SwerveDrivePoseEstimator;
@@ -112,7 +114,9 @@ public class Drivetrain extends SubsystemBase {
     // ChassisSpeeds.fromFieldRelativeSpeeds(..., heading)).
     ChassisVelocities velocities = new ChassisVelocities(vx, vy, omega);
     if (fieldRelative) {
-      velocities = velocities.toRobotRelative(getPose().getRotation());
+      // Changed in 2027: forward is away from your own wall, which is the field's -x on blue.
+      // Subtracting driverForward() turns the driver's directions into the robot's in one step.
+      velocities = velocities.toRobotRelative(getPose().getRotation().minus(driverForward()));
     }
     // Corrects the small drift you get from driving and spinning at the same time.
     // Changed in 2027: velocities.discretize(dt), an instance method (was the static
@@ -208,8 +212,21 @@ public class Drivetrain extends SubsystemBase {
 
   /** Make the direction the robot faces now "forward" for field-relative driving. */
   public void resetHeading() {
-    // Changed in 2027: Rotation2d.ZERO (was Rotation2d.kZero).
-    resetPose(new Pose2d(getPose().getTranslation(), Rotation2d.ZERO));
+    resetPose(new Pose2d(getPose().getTranslation(), driverForward()));
+  }
+
+  /**
+   * The field heading that points away from your driver station wall: "forward" for the driver.
+   * The robot starts on the blue side facing this way.
+   */
+  // Changed in 2027: the field's origin is its center and +x points toward the blue wall (in 2026
+  // the origin was the blue corner and +x pointed toward red), so a blue driver's forward is the
+  // field's -x. MatchState.getAlliance() and Alliance.RED (were DriverStation.getAlliance() and
+  // DriverStation.Alliance.Red). Pitstop's Driver Station sets the alliance; with none, use blue.
+  public static Rotation2d driverForward() {
+    return MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED
+        ? Rotation2d.ZERO
+        : Rotation2d.k180deg;
   }
 
   // How far each wheel has rolled and which way it points: what odometry adds up.

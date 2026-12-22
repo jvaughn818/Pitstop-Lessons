@@ -27,6 +27,8 @@
   `autonomousStart()` and `autonomousExit()` is `autonomousEnd()` (likewise
   for teleop, disabled and simulation), and **Test mode is Utility mode**
   (`utilityStart()`).
+- **The field's origin moved to its center,** and +x now points toward the
+  **blue** wall: every field position is turned 180° from 2026's.
 
 ## Project and build
 
@@ -194,6 +196,38 @@ See [Swerve Drive (2027)](lesson:swerve-drive-2027),
 |------|------|
 | `AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField)` | `Field.loadField(Fields.FRC_2026_REBUILT_WELDED)` (`org.wpilib.fields`) |
 | `AprilTag` and its `pose` field | `FieldTag` and `getPose()` |
+| Origin in the blue alliance's corner, +x away from the blue wall | Origin at the field's center, +x toward the blue wall |
+
+### Field coordinates
+
+WPILib 2027 measures the field from its center, with +x pointing toward the
+blue alliance wall and +y to the left of someone looking along +x. That is
+2026's field turned 180°, and WPILib's AprilTag layouts moved with it, so tag
+1 of the 2026 field went from (11.88, 7.42) to (−3.61, −3.39). Nothing warns
+you: a pose is just numbers, so 2026 positions in 2027 code put the robot in
+the wrong place.
+
+To move a 2026 position, with the field 16.54 m long and 8.07 m wide:
+
+- x becomes 8.27 − x, and y becomes 4.03 − y;
+- a heading becomes the heading + 180°.
+
+A robot 2 m out from the blue wall, halfway across and facing red, was
+(2.0, 4.0) at 0° and is now about (6.3, 0.0) at 180°.
+
+For a blue driver, "forward", away from their own wall, is now the field's −x,
+so field-relative driving needs to know the alliance. The 2027 swerve lessons
+have `Drivetrain.driverForward()`: 180° on blue and 0° on red, from
+`MatchState.getAlliance()` (was `DriverStation.getAlliance()`). Field-relative
+driving turns the stick by it, and resetting the heading sets the robot to it.
+Paths are in field coordinates, so they skip it. See
+[Swerve Drive (2027)](lesson:swerve-drive-2027) and
+[Swerve Paths (2027)](lesson:swerve-paths-2027).
+
+In AdvantageScope, Pitstop's 2027 lessons use the **2026 Field (2027 WPILib)**
+field, which is the 2026 field read with the center origin.
+[PathPlanner Autos (2027)](lesson:pathplanner-autos-2027) still uses the
+2026 coordinates: it stays on alpha 8 until PathPlannerLib has a 2027 build.
 
 See [Vision (2027)](lesson:vision-2027) and
 [Vision: Two Cameras (2027)](lesson:vision-cameras-2027).
@@ -227,6 +261,8 @@ See [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027) and
    reports, using the tables above.
 5. Replace publishers with `Telemetry.log()` and the auto chooser with
    `Selectable` + `Tunables.publish()`.
+6. Move every field position to the center origin (see **Field coordinates**),
+   and make field-relative driving use your alliance's forward.
 
 Every 2027 lesson marks each of these changes in its code with a
 `Changed in 2027:` comment, next to the 2026 name.

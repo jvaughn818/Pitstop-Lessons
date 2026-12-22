@@ -91,7 +91,7 @@ public class FollowPath extends Command {
     double omega = headingController.calculate(pose.getRotation().getRadians(), heading.getRadians());
 
     // Field-relative: x and y are field directions, whichever way the robot faces.
-    drivetrain.drive(vx, vy, omega, true);
+    drivetrain.driveAlongField(vx, vy, omega);
     drivetrain.showPathTarget(new Pose2d(targetPose.getTranslation(), heading));
   }
 

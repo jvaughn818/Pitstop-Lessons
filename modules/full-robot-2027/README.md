@@ -158,7 +158,7 @@ Each of these has a `TRY IT:` comment at the line to change.
 
 - Change `Constants.Field.kScoringPose` (`Constants.java`) to move the goal.
   The autos follow it, because their paths are built from the same constant.
-  If a path looks odd, move the `(4.0, 2.5)` waypoint the two return trips
+  If a path looks odd, move the `(4.3, 1.5)` waypoint the two return trips
   share (`driveToPickup()` in `RobotContainer.java`).
 - Add a **Three pieces** auto in `RobotContainer.java` (`configureAutos()`):
   one more `driveToPickup()` and `driveToGoalAndScore()`.
@@ -179,6 +179,7 @@ the same; the 2027 changes from lessons 1 to 3 all apply.
 
 | 2026 | 2027 |
 |------|------|
+| Field origin in the blue corner, +x away from the blue wall | Origin at the field's center, +x toward the blue wall. The robot starts at (6.3, 0) facing 180°, and `Drivetrain.driverForward()` (180° on blue, 0° on red) keeps field-relative "forward" away from your wall |
 | `frc.robot` package | `first.robot` (and `first.Main`) |
 | `edu.wpi.first.wpilibj...` / `edu.wpi.first.math...` imports | `org.wpilib...` (`org.wpilib.framework`, `org.wpilib.math`, `org.wpilib.system`, ...) |
 | `edu.wpi.first.wpilibj2.command` | `org.wpilib.command2` |
@@ -190,7 +191,7 @@ the same; the 2027 changes from lessons 1 to 3 all apply.
 | `SendableChooser` + `SmartDashboard.putData` | `Selectable` + `Tunables.publish`; `addDefault` / `add` |
 | Xbox `back()` (and `start()`) | `view()` (and `menu()`) |
 | `MathUtil.clamp` | Java's `Math.clamp` |
-| `Rotation2d.kZero`, `kCCW_90deg` | `Rotation2d.ZERO`, `CCW_90DEG` (`k180deg` is unchanged) |
+| `Rotation2d.kZero`, `kCCW_90deg`, `kCW_90deg` | `Rotation2d.ZERO`, `CCW_90DEG`, `CW_90DEG` (`k180deg` is unchanged) |
 | `Trajectory`, `TrajectoryGenerator.generateTrajectory` | `DrivetrainSplineTrajectory`, `DrivetrainSplineTrajectoryGenerator.generate` |
 | `Trajectory.State`: `sample()`, `poseMeters`, `velocityMetersPerSecond` | `DrivetrainSplineSample`: `sampleAt()`, `pose`, `forwardVelocity()` |
 | `getStates()`, `getTotalTimeSeconds()` | `getSamples()`, `duration()` |

@@ -52,11 +52,13 @@ public final class Constants {
     public static final double kMaxAngularSpeedRadiansPerSecond = 2 * Math.PI;
 
     /**
-     * Where the robot starts on the field (meters from the blue alliance corner). Every path in
+     * Where the robot starts on the field (meters from the field's center). Every path in
      * this lesson starts here, so each auto resets odometry to this pose first.
      */
-    // Changed in 2027: Rotation2d.ZERO (was Rotation2d.kZero).
-    public static final Pose2d kStartingPose = new Pose2d(2.0, 4.0, Rotation2d.ZERO);
+    // Changed in 2027: the field's origin is its center, +x toward the blue wall, so 2 m out from
+    // the blue wall, halfway across, facing red is (6.3, 0.0) at 180 degrees (was (2.0, 4.0) at
+    // 0 from the blue corner).
+    public static final Pose2d kStartingPose = new Pose2d(6.3, 0.0, Rotation2d.k180deg);
   }
 
   /** Autonomous paths: how fast they drive and how hard the follower corrects. */

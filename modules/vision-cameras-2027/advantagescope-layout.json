@@ -78,6 +78,7 @@
 										}
 									}
 								],
+								"field": "FRC:2026 Field (2027 WPILib)",
 								"orientation": 0,
 								"size": "large"
 							}

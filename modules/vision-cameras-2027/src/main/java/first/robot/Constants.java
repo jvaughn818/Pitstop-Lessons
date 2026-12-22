@@ -51,10 +51,12 @@ public final class Constants {
     // One full turn per second.
     public static final double kMaxAngularSpeedRadiansPerSecond = 2 * Math.PI;
 
-    /** Where the robot starts on the field (meters from the blue alliance corner). */
-    // Facing +x (toward the red wall), so the camera starts looking at the blue hub's tags.
-    // Changed in 2027: Rotation2d.ZERO (was Rotation2d.kZero).
-    public static final Pose2d kStartingPose = new Pose2d(2.0, 4.0, Rotation2d.ZERO);
+    /** Where the robot starts on the field (meters from the field's center). */
+    // Facing -x (toward the red wall), so the camera starts looking at the blue hub's tags.
+    // Changed in 2027: the field's origin is its center, +x toward the blue wall, so 2 m out from
+    // the blue wall, halfway across, facing red is (6.3, 0.0) at 180 degrees (was (2.0, 4.0) at
+    // 0 from the blue corner).
+    public static final Pose2d kStartingPose = new Pose2d(6.3, 0.0, Rotation2d.k180deg);
   }
 
   /** The simulated world: things a real robot doesn't get to choose. */

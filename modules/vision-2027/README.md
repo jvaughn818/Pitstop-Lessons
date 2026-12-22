@@ -202,6 +202,7 @@ Search for it to see them all side by side with what 2026 used.
 
 | 2026 | 2027 |
 |------|------|
+| Field origin in the blue corner, +x away from the blue wall | Origin at the field's center, +x toward the blue wall. The robot starts at (6.3, 0) facing 180°, and `Drivetrain.driverForward()` (180° on blue, 0° on red) keeps field-relative "forward" away from your wall |
 | `frc.robot` package | `first.robot` (and `first.Main`) |
 | `edu.wpi.first.wpilibj...` / `edu.wpi.first.math...` imports | `org.wpilib...` (`org.wpilib.framework`, `org.wpilib.math`, `org.wpilib.system`, ...) |
 | `edu.wpi.first.wpilibj2.command` | `org.wpilib.command2` |

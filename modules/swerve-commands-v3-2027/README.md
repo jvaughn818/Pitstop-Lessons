@@ -161,8 +161,8 @@ and then the rest of its block never runs. `whenExited(...)` runs either way.
 
 Everything the **Swerve Drive (2027)** lesson lists under *What's different
 from the 2026 version* applies here too: the `org.wpilib` packages,
-`ChassisVelocities`, `SwerveModuleVelocity`, `Telemetry.log`, `Selectable` and
-the rest, marked in the code with **`Changed in 2027:`** comments. On top of
+`ChassisVelocities`, `SwerveModuleVelocity`, `Telemetry.log`, `Selectable`,
+the field's new center origin and `driverForward()`, and the rest, marked in the code with **`Changed in 2027:`** comments. On top of
 that, this lesson swaps 2026's command library for Commands v3, as the table
 at the top shows. Changes that come from Commands v3 are marked **`Commands
 v3:`**.

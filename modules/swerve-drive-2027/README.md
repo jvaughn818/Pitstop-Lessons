@@ -63,6 +63,12 @@ Comments marked **`TRY IT:`** point at the experiments below. Search for
 your driver station wall, whichever way the robot faces. Switch to
 robot-relative with B and feel the difference.
 
+In 2027 the field's +x points toward the **blue** wall, so for a blue driver
+"away from your wall" is the field's −x. `Drivetrain.driverForward()` gives
+that direction for your alliance (the Driver Station's **Blue** and **Red**
+buttons), field-relative driving turns the stick by it, and A sets the robot's
+heading to it.
+
 ## Watching it in AdvantageScope
 
 AdvantageScope opens with two tabs ready (set up by this project's
@@ -134,7 +140,8 @@ Every 20 ms, the drive command calls `Drivetrain.drive()`:
 
 1. **Field-relative:** the stick says "go down the field". If the robot is
    turned, that isn't the robot's forward, so `toRobotRelative` rotates
-   the request by the robot's heading into robot directions.
+   the request by the robot's heading, less `driverForward()`, into robot
+   directions.
 2. **Kinematics:** `toSwerveModuleVelocities` gives each wheel the robot's drive
    speed plus the extra speed from spinning (a corner far from the center moves
    faster when the robot turns). The result is four **module states**
@@ -170,6 +177,7 @@ Search for it to see them all side by side with what 2026 used.
 
 | 2026 | 2027 |
 |------|------|
+| Field origin in the blue corner, +x away from the blue wall | Origin at the field's center, +x toward the blue wall. The robot starts at (6.3, 0) facing 180°, and `Drivetrain.driverForward()` (180° on blue, 0° on red) keeps field-relative "forward" away from your wall |
 | `frc.robot` package | `first.robot` (and `first.Main`, which now imports `Robot`) |
 | `edu.wpi.first.wpilibj...` imports | `org.wpilib...` (`org.wpilib.framework`, `org.wpilib.simulation`, ...) |
 | `edu.wpi.first.wpilibj2.command` | `org.wpilib.command2` |

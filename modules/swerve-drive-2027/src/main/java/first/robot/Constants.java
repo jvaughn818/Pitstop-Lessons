@@ -56,11 +56,13 @@ public final class Constants {
     // One full turn (2 * pi radians) per second at full stick.
     public static final double kMaxAngularSpeedRadiansPerSecond = 2 * Math.PI;
 
-    /** Where the robot starts on the field (meters from the blue alliance corner). */
-    // A Pose2d is a position (x, y) plus a heading. ZERO means facing straight down the field,
-    // away from the blue driver station wall.
-    // Changed in 2027: Rotation2d.ZERO (was Rotation2d.kZero).
-    public static final Pose2d kStartingPose = new Pose2d(2.0, 4.0, Rotation2d.ZERO);
+    /** Where the robot starts on the field (meters from the field's center). */
+    // A Pose2d is a position (x, y) plus a heading. 180 degrees means facing straight down the
+    // field, away from the blue driver station wall.
+    // Changed in 2027: the field's origin is its center, +x toward the blue wall, so 2 m out from
+    // the blue wall, halfway across, facing red is (6.3, 0.0) at 180 degrees (was (2.0, 4.0) at
+    // 0 from the blue corner).
+    public static final Pose2d kStartingPose = new Pose2d(6.3, 0.0, Rotation2d.k180deg);
   }
 
   /** The driver's controller, from the Driver Station's Controller panel. */

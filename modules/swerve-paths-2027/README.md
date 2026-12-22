@@ -139,6 +139,7 @@ Search for it to see them all side by side with what 2026 used.
 
 | 2026 | 2027 |
 |------|------|
+| Field origin in the blue corner, +x away from the blue wall | Origin at the field's center, +x toward the blue wall. The robot starts at (6.3, 0) facing 180°, and `Drivetrain.driverForward()` (180° on blue, 0° on red) keeps field-relative "forward" away from your wall |
 | `frc.robot` package | `first.robot` (and `first.Main`) |
 | `edu.wpi.first.wpilibj...` imports | `org.wpilib...` (`org.wpilib.framework`, `org.wpilib.system`, `org.wpilib.simulation`, ...) |
 | `edu.wpi.first.math...` | `org.wpilib.math...`; `DCMotor` in `org.wpilib.math.system` |
@@ -162,7 +163,7 @@ Search for it to see them all side by side with what 2026 used.
 | `sim.getAngularPositionRad()`, `getAngularVelocityRadPerSec()` | `sim.getAngularPosition()`, `getAngularVelocity()` |
 | `DCMotor.KvRadPerSecPerVolt` | `DCMotor.Kv` |
 | NetworkTables `StructPublisher` fields | `Telemetry.log("Drivetrain/Pose", value, Pose2d.struct)`, under `/Telemetry/` |
-| `Rotation2d.kZero`, `kCCW_90deg` | `Rotation2d.ZERO`, `CCW_90DEG` |
+| `Rotation2d.kZero`, `kCW_90deg` | `Rotation2d.ZERO`, `CW_90DEG` (`k180deg` is unchanged) |
 | `TimedRobot.kDefaultPeriod` | `TimedRobot.DEFAULT_PERIOD` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
 | Test mode, `testInit()` | Utility mode, `utilityStart()` |

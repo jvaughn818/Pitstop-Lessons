@@ -96,51 +96,54 @@ public class RobotContainer {
   /**
    * Autonomous routines. Pick one in the Driver Station's Auto tab, then enable Auto.
    *
-   * <p>Field coordinates: x runs away from the blue driver station wall and y runs to the left,
-   * both in meters from the blue alliance corner. The robot starts at (2, 4).
+   * <p>Field coordinates, in meters from the field's center: +x runs toward the blue driver station
+   * wall, so a blue driver drives "forward" along -x, and +y runs to the blue driver's right. The
+   * robot starts at (6.3, 0), facing red (180 degrees). Changed in 2027: the origin was the blue
+   * corner, with +x away from the blue wall.
    */
   private void configureAutos() {
     // Changed in 2027: addDefault and add (were setDefaultOption and addOption).
     autoChooser.addDefault("Do nothing", Commands.none());
 
-    // An S through two points, facing forward the whole way. The curve bends through (3.5, 5)
-    // and (5, 3), then ends at (6.5, 4) driving straight ahead (0 degrees).
-    // Changed in 2027: Rotation2d.ZERO and CCW_90DEG (were kZero and kCCW_90deg).
+    // An S through two points, facing forward the whole way. The curve bends through (4.8, -1)
+    // and (3.3, 1), then ends at (1.8, 0) driving straight ahead (180 degrees, toward red).
+    // Changed in 2027: Rotation2d.k180deg and CW_90DEG (were k180deg and kCW_90deg).
     // TRY IT: copy this option, move the waypoints, and give it a new name.
     autoChooser.add(
         "S-curve",
         followPath(
             kStartingPose,
-            List.of(new Translation2d(3.5, 5.0), new Translation2d(5.0, 3.0)),
-            new Pose2d(6.5, 4.0, Rotation2d.ZERO),
-            Rotation2d.ZERO));
+            List.of(new Translation2d(4.8, -1.0), new Translation2d(3.3, 1.0)),
+            new Pose2d(1.8, 0.0, Rotation2d.k180deg),
+            Rotation2d.k180deg));
 
-    // The same path, but the robot turns to face left (90 degrees) and drives it sideways.
+    // The same path, but the robot turns to face the blue driver's left (-90 degrees) and drives
+    // it sideways.
     autoChooser.add(
         "S-curve facing left",
         followPath(
             kStartingPose,
-            List.of(new Translation2d(3.5, 5.0), new Translation2d(5.0, 3.0)),
-            new Pose2d(6.5, 4.0, Rotation2d.ZERO),
-            Rotation2d.CCW_90DEG));
+            List.of(new Translation2d(4.8, -1.0), new Translation2d(3.3, 1.0)),
+            new Pose2d(1.8, 0.0, Rotation2d.k180deg),
+            Rotation2d.CW_90DEG));
 
     // Out along the top and back along the bottom, driving backwards on the way home. A path's
-    // rotation is the direction of travel, so the return leg starts and ends at 180 degrees.
-    // The heading stays 0 (facing forward) on both legs, so the robot drives home backwards.
+    // rotation is the direction of travel, so the return leg starts and ends at 0 degrees (toward
+    // blue). The heading stays 180 (facing red) on both legs, so the robot drives home backwards.
     // Commands.sequence runs the second path once the first one finishes.
     autoChooser.add(
         "There and back",
         Commands.sequence(
             followPath(
                 kStartingPose,
-                List.of(new Translation2d(4.0, 5.0)),
-                new Pose2d(6.0, 4.0, Rotation2d.ZERO),
-                Rotation2d.ZERO),
+                List.of(new Translation2d(4.3, -1.0)),
+                new Pose2d(2.3, 0.0, Rotation2d.k180deg),
+                Rotation2d.k180deg),
             followPath(
-                new Pose2d(6.0, 4.0, Rotation2d.k180deg),
-                List.of(new Translation2d(4.0, 3.0)),
-                new Pose2d(kStartingPose.getTranslation(), Rotation2d.k180deg),
-                Rotation2d.ZERO)));
+                new Pose2d(2.3, 0.0, Rotation2d.ZERO),
+                List.of(new Translation2d(4.3, 1.0)),
+                new Pose2d(kStartingPose.getTranslation(), Rotation2d.ZERO),
+                Rotation2d.k180deg)));
 
     // Publishing the chooser is what makes it appear in the Driver Station's Auto tab.
     // Changed in 2027: Tunables.publish (was SmartDashboard.putData).

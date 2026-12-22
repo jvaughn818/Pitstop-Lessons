@@ -222,9 +222,10 @@ public class RobotContainer {
             followPath(
                 kStartingPose,
                 List.of(),
-                // Changed in 2027: Rotation2d's constants are ZERO and CCW_90DEG (were kZero and
-                // kCCW_90deg). k180deg kept its name.
-                new Pose2d(kScoringPose.getTranslation(), Rotation2d.ZERO),
+                // Changed in 2027: Rotation2d's constants are ZERO, CCW_90DEG and CW_90DEG (were
+                // kZero, kCCW_90deg and kCW_90deg). k180deg kept its name. A path's rotations are
+                // directions of travel in field coordinates: 180 degrees is toward red.
+                new Pose2d(kScoringPose.getTranslation(), Rotation2d.k180deg),
                 kScoringPose.getRotation()),
             scorePosition())
         .andThen(intake.eject());
@@ -236,12 +237,12 @@ public class RobotContainer {
     // position before the robot arrives.
     return Commands.parallel(
             followPath(
-                new Pose2d(kScoringPose.getTranslation(), Rotation2d.fromDegrees(-90.0)),
-                // The (4.0, 2.5) waypoint bends the path around the middle of the field. The trip
+                new Pose2d(kScoringPose.getTranslation(), Rotation2d.CCW_90DEG),
+                // The (4.3, 1.5) waypoint bends the path around the middle of the field. The trip
                 // back in driveToGoalAndScore() shares it.
                 // TRY IT: if a path looks odd after you move kScoringPose, move this waypoint.
-                List.of(new Translation2d(4.0, 2.5)),
-                new Pose2d(kPickupPose.getTranslation(), Rotation2d.k180deg),
+                List.of(new Translation2d(4.3, 1.5)),
+                new Pose2d(kPickupPose.getTranslation(), Rotation2d.ZERO),
                 kPickupPose.getRotation()),
             stow().andThen(intakePosition()))
         // Give up after 2 seconds rather than sit there if the robot missed the piece.
@@ -252,9 +253,9 @@ public class RobotContainer {
   private Command driveToGoalAndScore() {
     return Commands.parallel(
             followPath(
-                new Pose2d(kPickupPose.getTranslation(), Rotation2d.ZERO),
-                List.of(new Translation2d(4.0, 2.5)),
-                new Pose2d(kScoringPose.getTranslation(), Rotation2d.CCW_90DEG),
+                new Pose2d(kPickupPose.getTranslation(), Rotation2d.k180deg),
+                List.of(new Translation2d(4.3, 1.5)),
+                new Pose2d(kScoringPose.getTranslation(), Rotation2d.CW_90DEG),
                 kScoringPose.getRotation()),
             stow().andThen(scorePosition()))
         .andThen(scorePiece());
