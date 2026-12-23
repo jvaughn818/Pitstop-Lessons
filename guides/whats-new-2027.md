@@ -224,7 +224,7 @@ Paths are in field coordinates, so they skip it. See
 [Swerve Drive (2027)](lesson:swerve-drive-2027) and
 [Swerve Paths (2027)](lesson:swerve-paths-2027).
 
-In AdvantageScope, Pitstop's 2027 lessons use the **2026 Field (2027 WPILib)**
+In AdvantageScope, Pitstop's 2027 lessons use the **2026 (2027 WPILib)**
 field, which is the 2026 field read with the center origin.
 [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027) still uses the
 2026 coordinates: it stays on alpha 8 until PathPlannerLib has a 2027 build.
