@@ -1,7 +1,7 @@
 plugins {
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
 
 // WPILib 2027 (SystemCore) requires Java 25. Pitstop picks JDK 25 for this
@@ -17,7 +17,7 @@ def ROBOT_MAIN_CLASS = "first.Main"
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line.
             team = project.wpilib.getTeamNumber()
@@ -55,9 +55,10 @@ dependencies {
     // AdvantageKit's @AutoLog annotation processor: it writes each IO's
     // ...InputsAutoLogged class at compile time. Its version comes from the
     // vendordep, so the two always match.
+    // Changed in 2027: the processor is akit-processor (was akit-autolog).
     def akitJson = new groovy.json.JsonSlurper().parseText(
         new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
-    annotationProcessor "org.littletonrobotics.akit:akit-autolog:$akitJson.version"
+    annotationProcessor "org.littletonrobotics.akit:akit-processor:$akitJson.version"
     implementation wpi.java.deps.wpilib()
     implementation wpi.java.vendor.java()
 
@@ -108,7 +109,8 @@ jar {
 // loads the HAL websocket extension (that's how its Driver Station reaches the
 // robot), and AdvantageKit refuses to replay with any extension loaded. This
 // task runs the same robot program with none, reading the newest log in logs/
-// (or the one in -Plog=logs/<name>.wpilog) and writing <name>_sim.wpilog.
+// (or the one in -Plog=logs/<name>.wpilog) and writing <name>_sim.wpilog. A robot's
+// compressed .wpilogxz logs replay too.
 tasks.register("replay", JavaExec) {
     group = "AdvantageKit"
     description = "Replays the newest log in logs/ and writes a _sim copy."
@@ -124,7 +126,10 @@ tasks.register("replay", JavaExec) {
     doFirst {
         def log = project.findProperty("log")
         if (log == null) {
-            def logs = fileTree("logs") { include "*.wpilog"; exclude "*_sim.wpilog" }.files
+            def logs = fileTree("logs") {
+                include "*.wpilog", "*.wpilogxz"
+                exclude "*_sim.wpilog", "*_sim.wpilogxz"
+            }.files
             if (logs.isEmpty()) {
                 throw new GradleException("No log in logs/ to replay: click Start and run the robot first.")
             }

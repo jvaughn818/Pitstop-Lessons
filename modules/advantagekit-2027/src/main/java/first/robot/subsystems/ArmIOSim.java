@@ -38,7 +38,7 @@ public class ArmIOSim implements ArmIO {
     inputs.angleRadians = sim.getAngle();
     inputs.velocityRadiansPerSecond = sim.getVelocity();
     inputs.appliedVolts = appliedVolts;
-    inputs.currentAmps = sim.getCurrentDraw(); // Changed in 2027: was getCurrentDrawAmps()
+    inputs.currentAmps = sim.getMotorCurrent(); // Changed in 2027: was getCurrentDrawAmps()
   }
 
   @Override

@@ -3,7 +3,7 @@
 
 package first.robot;
 
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 // Changed in 2027: Color8Bit is in org.wpilib.util (was edu.wpi.first.wpilibj.util).
 import org.wpilib.util.Color8Bit;
 import first.robot.subsystems.Arm;
@@ -51,7 +51,7 @@ public class MechanismView {
     elevator.setLength(kBaseHeightMeters + elevatorSubsystem.getHeightMeters());
     // The elevator points straight up (90 degrees), so the arm's angle from horizontal is
     // 90 degrees less relative to it.
-    arm.setAngle(Units.radiansToDegrees(armSubsystem.getAngleRadians()) - 90.0);
+    arm.setAngle(UnitConversions.radiansToDegrees(armSubsystem.getAngleRadians()) - 90.0);
     // Log the drawing every loop, like any other output: /RealOutputs/Mechanism.
     Logger.recordOutput("Mechanism", mechanism);
   }

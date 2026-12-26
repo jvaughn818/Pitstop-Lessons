@@ -18,9 +18,10 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
  * The robot's lifecycle, as in every lesson, plus AdvantageKit's logger.
  *
  * <p>The class extends AdvantageKit's {@link LoggedRobot} instead of WPILib's {@code TimedRobot}.
- * (Changed in 2027: AdvantageKit's 2027 build, 27.0.0-alpha-7, is built on WPILib 2027's {@code
- * org.wpilib.framework} classes; the AdvantageKit API itself is the same as 2026's.)
- * It works the same way (the same {@code ...Init()} and {@code ...Periodic()} methods every 20
+ * (Changed in 2027: AdvantageKit's 2027 build, 27.0.0-beta-1, is built on WPILib 2027's {@code
+ * org.wpilib.framework} classes; the API this lesson uses is the same as 2026's, except the
+ * auto chooser in {@link RobotContainer}.)
+ * It works the same way (the same {@code ...Start()} and {@code ...Periodic()} methods every 20
  * ms), but it also saves and restores everything the logger needs at the start and end of each
  * loop. In replay it doesn't wait 20 ms between loops: it runs through the log as fast as it can.
  *
@@ -44,7 +45,9 @@ public class Robot extends LoggedRobot {
 
       case SIM:
         // A file in the project's logs/ folder (a new one every Start), and live.
-        Logger.addDataReceiver(new WPILOGWriter("logs"));
+        // Changed in 2027: AdvantageKit compresses logs (.wpilogxz) unless told not to. Stop ends
+        // the program before it can finish a compressed file, so simulation writes plain .wpilog.
+        Logger.addDataReceiver(new WPILOGWriter("logs").withNoCompression());
         Logger.addDataReceiver(new NT4Publisher());
         break;
 
@@ -76,8 +79,9 @@ public class Robot extends LoggedRobot {
     robotContainer.robotPeriodic();
   }
 
+  // Changed in 2027: autonomousStart() (was autonomousInit()), and likewise teleopStart().
   @Override
-  public void autonomousInit() {
+  public void autonomousStart() {
     // Start whichever routine was picked in the Driver Station's Auto tab.
     autonomousCommand = robotContainer.getAutonomousCommand();
     if (autonomousCommand != null) {
@@ -100,16 +104,16 @@ public class Robot extends LoggedRobot {
   public void simulationPeriodic() {}
 
   @Override
-  public void teleopInit() {
+  public void teleopStart() {
     // Stop the autonomous routine when the driver takes over.
     if (autonomousCommand != null) {
       autonomousCommand.cancel();
     }
   }
 
-  // Changed in 2027: Test mode is called Utility mode, so testInit() became utilityInit().
+  // Changed in 2027: Test mode is called Utility mode, so testInit() became utilityStart().
   @Override
-  public void utilityInit() {
+  public void utilityStart() {
     // Utility mode starts with nothing running.
     CommandScheduler.getInstance().cancelAll();
   }

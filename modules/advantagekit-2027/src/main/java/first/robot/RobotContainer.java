@@ -14,9 +14,10 @@ import first.robot.subsystems.ArmIOSim;
 import first.robot.subsystems.Elevator;
 import first.robot.subsystems.ElevatorIO;
 import first.robot.subsystems.ElevatorIOSim;
-// Changed in 2027: AdvantageKit's chooser is LoggedNetworkChooser (was LoggedDashboardChooser),
-// publishing a WPILib 2027 Selectable, with add() and addDefault() as Selectable has.
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser;
+// Changed in 2027: WPILib's Selectable and Tunables replace AdvantageKit's
+// LoggedDashboardChooser, which AdvantageKit 2027 removed.
+import org.wpilib.tunable.Selectable;
+import org.wpilib.tunable.Tunables;
 
 /**
  * Wires the robot together. Read this file first: it shows every part of the robot and how the
@@ -42,11 +43,9 @@ public class RobotContainer {
   // The driver's gamepad. "Command" in the name means its buttons can start commands directly.
   private final CommandXboxController driver = new CommandXboxController(kDriverControllerPort);
 
-  // The list of autonomous routines shown in the Driver Station's Auto tab. AdvantageKit's
-  // LoggedNetworkChooser logs which routine was picked, so replay picks the same one; WPILib's
-  // own Selectable isn't logged, and replay would run the default instead.
-  private final LoggedNetworkChooser<Command> autoChooser =
-      new LoggedNetworkChooser<>("/Tunables/Auto choices");
+  // The list of autonomous routines shown in the Driver Station's Auto tab. AdvantageKit logs
+  // every published tunable, this one included, so replay picks the same routine the driver did.
+  private final Selectable<Command> autoChooser = new Selectable<>();
 
   public RobotContainer() {
     // The IO layer: simulated hardware in simulation, nothing at all in replay (every input
@@ -125,9 +124,10 @@ public class RobotContainer {
             high(),
             Commands.waitSeconds(0.5),
             stow()));
-    // LoggedNetworkChooser publishes itself under /Tunables/Auto choices, where WPILib 2027's
-    // own Tunables.publish() would put it, which is what makes it appear in the Driver
-    // Station's Auto tab.
+    // Publishing the chooser is what makes it appear in the Driver Station's Auto tab.
+    // Changed in 2027: Tunables.publish("Auto choices", ...) (was
+    // SmartDashboard.putData("Auto Choices", ...)).
+    Tunables.publish("Auto choices", autoChooser);
   }
 
   /** Called every loop by {@link Robot}. */
@@ -139,6 +139,6 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // A command can only be scheduled once. asProxy() wraps it so the same routine can run again
     // the next time Auto is enabled.
-    return autoChooser.get().asProxy();
+    return autoChooser.getSelected().asProxy();
   }
 }

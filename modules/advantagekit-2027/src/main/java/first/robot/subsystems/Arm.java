@@ -14,7 +14,7 @@ import static first.robot.Constants.Arm.kV;
 
 import org.wpilib.math.controller.ProfiledPIDController;
 import org.wpilib.math.trajectory.TrapezoidProfile;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 // Changed in 2027: RobotState answers "is the robot disabled?" (was DriverStation).
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.command2.Command;
@@ -41,7 +41,7 @@ public class Arm extends SubsystemBase {
 
   public Arm(ArmIO io) {
     this.io = io;
-    controller.setTolerance(Units.degreesToRadians(2.0));
+    controller.setTolerance(UnitConversions.degreesToRadians(2.0));
     // No inputs have been read yet, so there's no angle to start the plan from. The robot starts
     // disabled, and periodic() resets the plan to the real angle while it is.
   }
@@ -58,7 +58,7 @@ public class Arm extends SubsystemBase {
   /** A command that turns to {@code degrees} and finishes when it gets there. */
   public Command moveTo(double degrees) {
     double goal =
-        Math.clamp(Units.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
+        Math.clamp(UnitConversions.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
     return runOnce(() -> controller.setGoal(goal))
         .andThen(Commands.waitUntil(this::atGoal))
         .withName("Arm to " + degrees + " deg");
@@ -88,10 +88,10 @@ public class Arm extends SubsystemBase {
     io.setVoltage(volts);
     // Degrees in the log, because people read it. (The input angleRadians is logged already;
     // this is the same number converted, which is fine to record as an output.)
-    Logger.recordOutput("Arm/AngleDegrees", Units.radiansToDegrees(angle));
+    Logger.recordOutput("Arm/AngleDegrees", UnitConversions.radiansToDegrees(angle));
     Logger.recordOutput(
-        "Arm/SetpointDegrees", Units.radiansToDegrees(controller.getSetpoint().position));
-    Logger.recordOutput("Arm/GoalDegrees", Units.radiansToDegrees(controller.getGoal().position));
+        "Arm/SetpointDegrees", UnitConversions.radiansToDegrees(controller.getSetpoint().position));
+    Logger.recordOutput("Arm/GoalDegrees", UnitConversions.radiansToDegrees(controller.getGoal().position));
     Logger.recordOutput("Arm/Volts", volts);
   }
 }

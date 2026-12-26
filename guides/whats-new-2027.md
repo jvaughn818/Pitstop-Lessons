@@ -5,8 +5,8 @@
 > December 2026).** WPILib 2027 is in beta, so names can still change; Pitstop
 > updates this page as WPILib releases. Every change listed here is used in a
 > Pitstop lesson, named in each section, which builds and runs in simulation.
-> The lessons that use vendor libraries (PathPlannerLib, Phoenix 6, REVLib and
-> AdvantageKit) stay on alpha 8 until those libraries have Beta 1 builds.
+> The lessons that use PathPlannerLib, Phoenix 6 or REVLib stay on alpha 8
+> until those libraries have Beta 1 builds; AdvantageKit's lesson is on Beta 1.
 
 ## At a glance
 
@@ -234,16 +234,16 @@ See [Vision (2027)](lesson:vision-2027) and
 
 ## Vendor libraries
 
-Checked against the vendor-json-repo's `2027_alpha7` bundle by building and
-running each in simulation. None has a Beta 1 build yet, so the lessons that
-use them are still on alpha 8:
+Checked by building and running each in simulation. AdvantageKit has a Beta 1
+build; the others are checked against the vendor-json-repo's `2027_alpha7`
+bundle and have none yet, so the lessons that use them are still on alpha 8:
 
 | Library | 2027 build | Status |
 |---------|------------|--------|
 | CTRE Phoenix 6 | 26.70.0-alpha-2 | Works: devices take a `CANBus` |
 | REVLib | 2027.0.0-alpha-9 | Works: `CANPort` constructor, `Signal` readings |
 | PathPlannerLib | 2027.0.0-alpha-4.1 (`PathplannerLibSystemCoreAlpha.json`) | Works: `ChassisVelocities`, `buildAutoChooser()` returns a `Selectable` |
-| AdvantageKit | 27.0.0-alpha-7 | Works, replay included: `LoggedNetworkChooser` replaces `LoggedDashboardChooser` |
+| AdvantageKit | 27.0.0-beta-1 (Beta 1) | Works, replay included: `LoggedDashboardChooser` is gone (publish a `Selectable` with `Tunables.publish`, which AdvantageKit logs for replay), the `@AutoLog` processor is `akit-processor` (was `akit-autolog`), and logs are compressed `.wpilogxz` unless the writer has `.withNoCompression()` |
 | PhotonLib | 2027.0.0-alpha-2 | Not yet: built for `2027_alpha5`, which GradleRIO alpha-8 rejects |
 
 See [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027) and

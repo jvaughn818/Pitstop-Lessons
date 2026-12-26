@@ -39,7 +39,7 @@ public class ElevatorIOSim implements ElevatorIO {
     inputs.heightMeters = sim.getPosition();
     inputs.velocityMetersPerSecond = sim.getVelocity();
     inputs.appliedVolts = appliedVolts;
-    inputs.currentAmps = sim.getCurrentDraw(); // Changed in 2027: was getCurrentDrawAmps()
+    inputs.currentAmps = sim.getMotorCurrent(); // Changed in 2027: was getCurrentDrawAmps()
   }
 
   @Override

@@ -10,8 +10,9 @@ many FRC teams use. AdvantageKit records everything the robot code reads
 log what it does now. You can change the code between the two and see what
 the new code would have done in that same match.
 
-It runs on **Java 25** and WPILib 2027 with AdvantageKit `27.0.0-alpha-7`.
-Both are in alpha, so their APIs may change before the season release.
+It runs on **Java 25** and WPILib 2027 Beta 1 (`2027.1-1.0-beta`) with
+AdvantageKit `27.0.0-beta-1`. Both are in beta, so their APIs may change before
+the season release.
 
 ## What you'll learn
 
@@ -50,8 +51,8 @@ vendordeps/          AdvantageKit.json: the AdvantageKit library
 3. **`subsystems/Elevator.java`**: the three steps every loop: inputs in, logic,
    outputs out.
 4. **`Robot.java`**: where the log goes in each mode.
-5. **`RobotContainer.java`**: which IO each subsystem gets, and the
-   `LoggedNetworkChooser` for autos.
+5. **`RobotContainer.java`**: which IO each subsystem gets, and the auto
+   chooser (a `Selectable` published with `Tunables.publish`).
 6. **`subsystems/Arm*.java`** follow the elevator's pattern exactly.
 
 Comments marked **`TRY IT:`** point at the experiments below. Search for
@@ -139,9 +140,9 @@ to write those fields and read them back. You never edit it; it's in
 
 Replay only works if the logic reads nothing the log doesn't have. Read
 sensors through the IO's inputs. Read the Driver Station normally
-(`RobotState.isDisabled()`); AdvantageKit logs it for you. Pick autos with
-AdvantageKit's `LoggedNetworkChooser` instead of WPILib's `Selectable`, which
-isn't logged, so replay wouldn't know which auto ran. Reading a motor controller
+(`RobotState.isDisabled()`); AdvantageKit logs it for you. Pick autos with a
+`Selectable` published with `Tunables.publish`: AdvantageKit logs every
+published tunable, so replay knows which auto ran. Reading a motor controller
 directly from `Elevator.java` would work in simulation but give replay
 different numbers.
 
@@ -181,18 +182,23 @@ the terminal.
 
 The AdvantageKit ideas and API (IO layers, `@AutoLog`, `processInputs`,
 `recordOutput`, replay) are the same as in **Logging and Replay with
-AdvantageKit (2026)**. What changed is WPILib around them; each change is marked
-in the code with a **`Changed in 2027:`** comment:
+AdvantageKit (2026)**. What changed is mostly WPILib around them, plus
+AdvantageKit's auto chooser; each change is marked in the code with a
+**`Changed in 2027:`** comment:
 
 | 2026 | 2027 |
 |------|------|
 | `frc.robot` package | `first.robot` (and `first.Main`) |
 | `edu.wpi.first.wpilibj...` imports | `org.wpilib...` (`org.wpilib.framework`, `org.wpilib.math`, ...) |
 | `edu.wpi.first.wpilibj2.command` | `org.wpilib.command2` |
-| `LoggedDashboardChooser` (`addOption`, `addDefaultOption`) | `LoggedNetworkChooser` (`add`, `addDefault`) under `/Tunables/` |
+| `LoggedDashboardChooser` (`addOption`, `addDefaultOption`, `get`) | WPILib's `Selectable` + `Tunables.publish` (`addDefault`, `add`, `getSelected`); AdvantageKit logs it for replay |
 | `DriverStation.isDisabled()` | `RobotState.isDisabled()` |
-| `sim.getPositionMeters()`, `getAngleRads()`, `getCurrentDrawAmps()` | `getPosition()`, `getAngle()`, `getCurrentDraw()` |
+| `sim.getPositionMeters()`, `getAngleRads()`, `getCurrentDrawAmps()` | `getPosition()`, `getAngle()`, `getMotorCurrent()` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
+| `edu.wpi.first.math.util.Units` | `org.wpilib.math.util.UnitConversions` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `Kt`, `R`, `Kv` |
-| Test mode, `testInit()` | Utility mode, `utilityInit()` |
+| `autonomousInit()`, `teleopInit()` | `autonomousStart()`, `teleopStart()` |
+| Test mode, `testInit()` | Utility mode, `utilityStart()` |
+| `annotationProcessor "...:akit-autolog:..."` in `build.gradle` | `akit-processor` |
+| `new WPILOGWriter("logs")` writes `.wpilog` | it writes XZ-compressed `.wpilogxz`; simulation adds `.withNoCompression()` so a log cut short by Stop still opens |
 | `./gradlew replay` runs the robot JAR | it runs the robot's classpath, with the same Java 25 flags as Start |
