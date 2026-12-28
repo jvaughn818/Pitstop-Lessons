@@ -1,7 +1,7 @@
 plugins {
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
 
 // WPILib 2027 (SystemCore) requires Java 25. Pitstop picks JDK 25 for this
@@ -17,7 +17,7 @@ def ROBOT_MAIN_CLASS = "first.Main"
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line.
             team = project.wpilib.getTeamNumber()

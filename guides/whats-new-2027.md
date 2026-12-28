@@ -177,6 +177,7 @@ See [Motor Controllers (2027)](lesson:motor-controllers-2027).
 | `pose.exp(twist)` | `pose.plus(twist.exp())` |
 | `MathUtil.clamp` | Java's `Math.clamp` |
 | `DCMotor.KtNMPerAmp`, `rOhms`, `KvRadPerSecPerVolt` | `Kt`, `R`, `Kv` (same units) |
+| `DCMotor.getNEO()` | `getNeo()`, like `getNeo550()` and `getNeoVortex()` (renamed in Beta 1) |
 | `LinearSystemId.create...` | `Models....` (for example `Models.angularPositionFromPhysicalConstants`; `singleJointedArmFromPhysicalConstants` before Beta 1) |
 | `Trajectory`, `TrajectoryGenerator.generateTrajectory()` | `DrivetrainSplineTrajectory`, `DrivetrainSplineTrajectoryGenerator.generate()` |
 | `trajectory.sample(t).poseMeters`, `getTotalTimeSeconds()` | `trajectory.sampleAt(t).pose`, `duration()` |
@@ -234,19 +235,21 @@ See [Vision (2027)](lesson:vision-2027) and
 
 ## Vendor libraries
 
-Checked by building and running each in simulation. AdvantageKit has a Beta 1
-build; the others are checked against the vendor-json-repo's `2027_alpha7`
-bundle and have none yet, so the lessons that use them are still on alpha 8:
+Checked by building and running each in simulation. AdvantageKit, Phoenix 6
+and REVLib have Beta 1 builds; the others are checked against the
+vendor-json-repo's `2027_alpha7` bundle and have none yet, so the lessons that
+use them are still on alpha 8:
 
 | Library | 2027 build | Status |
 |---------|------------|--------|
-| CTRE Phoenix 6 | 26.70.0-alpha-2 | Works: devices take a `CANBus` |
-| REVLib | 2027.0.0-alpha-9 | Works: `CANPort` constructor, `Signal` readings |
+| CTRE Phoenix 6 | 27.0.0-beta-1 (Beta 1) | Works: devices take a `CANBus` |
+| REVLib | 2027.0.0-beta-1 (Beta 1) | Works: `CANPort` constructor, `Signal` readings; in simulation `SparkSim.iterate(velocity, position)` returns the applied voltage (was `iterate(rpm, volts, dt)` plus `getAppliedOutput()`), and the encoder is `getRelativeEncoderSim()` |
 | PathPlannerLib | 2027.0.0-alpha-4.1 (`PathplannerLibSystemCoreAlpha.json`) | Works: `ChassisVelocities`, `buildAutoChooser()` returns a `Selectable` |
 | AdvantageKit | 27.0.0-beta-1 (Beta 1) | Works, replay included: `LoggedDashboardChooser` is gone (publish a `Selectable` with `Tunables.publish`, which AdvantageKit logs for replay), the `@AutoLog` processor is `akit-processor` (was `akit-autolog`), and logs are compressed `.wpilogxz` unless the writer has `.withNoCompression()` |
 | PhotonLib | 2027.0.0-alpha-2 | Not yet: built for `2027_alpha5`, which GradleRIO alpha-8 rejects |
 
-See [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027) and
+See [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027),
+[Motor Controllers (2027)](lesson:motor-controllers-2027) and
 [Logging and Replay with AdvantageKit (2027)](lesson:advantagekit-2027).
 
 ## Moving a 2026 project

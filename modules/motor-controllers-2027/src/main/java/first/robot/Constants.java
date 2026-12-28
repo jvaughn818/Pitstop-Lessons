@@ -6,7 +6,7 @@ package first.robot;
 // Changed in 2027: DCMotor is in org.wpilib.math.system (was
 // edu.wpi.first.math.system.plant), and Units in org.wpilib.math.util.
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 /**
  * Numbers that describe the robot. Change them here, not scattered through the code.
@@ -36,7 +36,7 @@ public final class Constants {
     public static final DCMotor kMotor = DCMotor.getKrakenX60(1);
     public static final double kGearing = 10.0; // 10 motor turns per drum turn
     public static final double kCarriageMassKg = 6.0;
-    public static final double kDrumRadiusMeters = Units.inchesToMeters(1.0);
+    public static final double kDrumRadiusMeters = UnitConversions.inchesToMeters(1.0);
     public static final double kMinHeightMeters = 0.0;
     public static final double kMaxHeightMeters = 1.25;
 
@@ -71,12 +71,12 @@ public final class Constants {
     /** The SPARK MAX's ID on the CAN bus. */
     public static final int kCanId = 2;
 
-    public static final DCMotor kMotor = DCMotor.getNEO(1);
+    public static final DCMotor kMotor = DCMotor.getNeo(1);
     public static final double kGearing = 60.0; // 60 motor turns per arm turn
     public static final double kLengthMeters = 0.5;
     public static final double kMassKg = 2.0;
-    public static final double kMinAngleRadians = Units.degreesToRadians(-75.0);
-    public static final double kMaxAngleRadians = Units.degreesToRadians(90.0);
+    public static final double kMinAngleRadians = UnitConversions.degreesToRadians(-75.0);
+    public static final double kMaxAngleRadians = UnitConversions.degreesToRadians(90.0);
 
     /** Motor rotations per radian of arm: the SPARK MAX counts motor rotations. */
     public static final double kMotorRotationsPerRadian = kGearing / (2 * Math.PI);
@@ -102,10 +102,10 @@ public final class Constants {
     // multiplies it by cos(angle) itself. kV is volts per motor RPM.
     public static final double kCos =
         kMassKg * kGravity * (kLengthMeters / 2) / kGearing / kMotor.Kt * kMotor.R;
-    public static final double kV = 1.0 / Units.radiansPerSecondToRotationsPerMinute(kMotor.Kv);
+    public static final double kV = 1.0 / UnitConversions.radiansPerSecondToRotationsPerMinute(kMotor.Kv);
 
     /** "At the goal" means within this many radians. */
-    public static final double kToleranceRadians = Units.degreesToRadians(2.0);
+    public static final double kToleranceRadians = UnitConversions.degreesToRadians(2.0);
   }
 
   /** The driver's controller, from the Driver Station's Controller panel. */

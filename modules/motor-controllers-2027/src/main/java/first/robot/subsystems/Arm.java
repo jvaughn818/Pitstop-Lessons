@@ -18,6 +18,9 @@ import static first.robot.Constants.Arm.kMotorRotationsPerRadian;
 import static first.robot.Constants.Arm.kP;
 import static first.robot.Constants.Arm.kToleranceRadians;
 import static first.robot.Constants.Arm.kV;
+import static org.wpilib.units.Units.Radians;
+import static org.wpilib.units.Units.RadiansPerSecond;
+import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
@@ -36,7 +39,7 @@ import org.wpilib.driverstation.RobotState;
 import org.wpilib.framework.TimedRobot;
 // Changed in 2027: a CAN device names the bus it's wired to, a CANPort (SystemCore has several).
 import org.wpilib.hardware.bus.CANPort;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.simulation.SingleJointedArmSim;
 import org.wpilib.telemetry.Telemetry;
 
@@ -109,7 +112,9 @@ public class Arm extends SubsystemBase {
     // "level", the angle kCos expects.
     double startRotations = kMinAngleRadians * kMotorRotationsPerRadian;
     motor.getEncoder().setPosition(startRotations);
-    motorSim.setPosition(startRotations);
+    // Changed in REVLib 2027 Beta 1: the simulated encoder has its own sim object (was
+    // motorSim.setPosition()).
+    motorSim.getRelativeEncoderSim().setPosition(startRotations);
   }
 
   /** The arm's angle from horizontal, in radians (up is positive). */
@@ -126,7 +131,7 @@ public class Arm extends SubsystemBase {
 
   /** A command that turns to {@code degrees} and finishes when it gets there. */
   public Command moveTo(double degrees) {
-    double goal = Math.clamp(Units.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
+    double goal = Math.clamp(UnitConversions.degreesToRadians(degrees), kMinAngleRadians, kMaxAngleRadians);
     return runOnce(() -> setGoal(goal))
         .andThen(Commands.waitUntil(this::atGoal))
         .withName("Arm to " + degrees + " deg");
@@ -146,14 +151,14 @@ public class Arm extends SubsystemBase {
       // As in Elevator: while disabled, "stay here" is the goal.
       setGoal(getAngleRadians());
     }
-    Telemetry.log("Arm/AngleDegrees", Units.radiansToDegrees(getAngleRadians()));
+    Telemetry.log("Arm/AngleDegrees", UnitConversions.radiansToDegrees(getAngleRadians()));
     // Where MAXMotion's plan says to be right now, in motor rotations.
     double setpointRotations =
         motor.getClosedLoopController().getMAXMotionSetpointPosition().get();
     Telemetry.log(
         "Arm/SetpointDegrees",
-        Units.radiansToDegrees(setpointRotations / kMotorRotationsPerRadian));
-    Telemetry.log("Arm/GoalDegrees", Units.radiansToDegrees(goalRadians));
+        UnitConversions.radiansToDegrees(setpointRotations / kMotorRotationsPerRadian));
+    Telemetry.log("Arm/GoalDegrees", UnitConversions.radiansToDegrees(goalRadians));
     // Applied output is a fraction of the battery voltage, -1 to 1.
     Telemetry.log("Arm/Volts", motor.getAppliedOutput().get() * 12.0);
   }
@@ -161,12 +166,19 @@ public class Arm extends SubsystemBase {
   /** Simulation only: run the simulated SPARK MAX and the arm physics together. */
   @Override
   public void simulationPeriodic() {
-    // The arm moves with the voltage the SPARK MAX puts out...
-    sim.setInputVoltage(motorSim.getAppliedOutput() * 12.0);
+    // The SPARK MAX's firmware takes one step, told how fast the motor spins and where it is,
+    // and hands back the voltage it puts out...
+    // Changed in REVLib 2027 Beta 1: iterate() takes the motor's speed and position as units and
+    // returns that voltage (it took RPM, the battery voltage and the loop time, and the voltage
+    // came from getAppliedOutput()).
+    double volts =
+        motorSim
+            .iterate(
+                RadiansPerSecond.of(sim.getVelocity() * kGearing),
+                Radians.of(sim.getAngle() * kGearing))
+            .in(Volts);
+    // ...and the arm moves with that voltage.
+    sim.setInputVoltage(volts);
     sim.update(TimedRobot.DEFAULT_PERIOD);
-    // ...and the SPARK MAX's firmware takes one step, told how fast the motor now spins (RPM).
-    double motorRpm =
-        Units.radiansPerSecondToRotationsPerMinute(sim.getVelocity() * kGearing);
-    motorSim.iterate(motorRpm, 12.0, TimedRobot.DEFAULT_PERIOD);
   }
 }

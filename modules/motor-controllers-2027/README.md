@@ -12,8 +12,8 @@ That's how most competition robots drive their mechanisms: the controller
 runs its loop about 1000 times a second, right next to the motor, instead of
 waiting for the robot code's 50.
 
-It runs on **Java 25** and WPILib 2027, with Phoenix 6 `26.70.0-alpha-2` and
-REVLib `2027.0.0-alpha-9`. All three are in alpha, so their APIs may change
+It runs on **Java 25** and WPILib 2027 Beta 1, with Phoenix 6 `27.0.0-beta-1`
+and REVLib `2027.0.0-beta-1`. All three are in beta, so their APIs may change
 before the season release.
 
 ## What you'll learn
@@ -42,7 +42,7 @@ Main.java            starts WPILib, which creates Robot
          ├─ subsystems/Arm.java        SPARK MAX: configuration, MAXMotion, its sim
          └─ MechanismView.java         draws the robot for AdvantageScope (read last)
 Constants.java       CAN IDs, the robot, and each controller's gains in its own units
-vendordeps/          Phoenix6-26.70.0-alpha-2.json and REVLib.json: the vendor libraries
+vendordeps/          Phoenix6-frc2027.1-1-beta-1.json and REVLib-2027.0.0-beta-1.json: the vendor libraries
 ```
 
 1. **`subsystems/Elevator.java`**: a `TalonFXConfiguration` sent once, then a
@@ -139,14 +139,18 @@ Each vendor simulates its own controller, and WPILib's physics models
 - **TalonFX:** `getSimState()` gives the voltage the simulated firmware wants;
   the code feeds it to `ElevatorSim`, then reports the rotor's new position
   and speed back with `setRawRotorPosition` and `setRotorVelocity`.
-- **SPARK MAX:** `SparkMaxSim.iterate(rpm, volts, dt)` runs one step of the
-  simulated firmware, given how fast the motor is spinning;
-  `getAppliedOutput()` is what it decided to drive.
+- **SPARK MAX:** `SparkMaxSim.iterate(velocity, position)` runs one step of
+  the simulated firmware, given how fast the motor is spinning and where it
+  is, and returns the voltage it decided to drive; the code feeds that to
+  `SingleJointedArmSim`. The simulated encoder is
+  `getRelativeEncoderSim()`. (Before REVLib 2027 Beta 1, `iterate()` took the
+  RPM, the battery voltage and the loop time, and the voltage came from
+  `getAppliedOutput()`.)
 
 One surprise: MAXMotion's `allowedProfileError` has to be set
 (`kAllowedProfileErrorRotations`). Left at its default, the simulated arm runs
 away, because MAXMotion keeps restarting its plan from the arm's own speed.
-The stable REVLib 2026 does the same, so it isn't an alpha bug.
+The stable REVLib 2026 does the same, so it isn't a beta bug.
 
 ## Things to try
 
