@@ -142,6 +142,24 @@ public class Drivetrain extends SubsystemBase {
     turnController.enableContinuousInput(-Math.PI, Math.PI);
     turnController.setTolerance(
         Math.toRadians(kTurnToleranceDegrees), Math.toRadians(kTurnRateToleranceDegreesPerSecond));
+
+    // NetworkTables normally skips a value that hasn't changed since the last loop, so a goal
+    // that stays put for a minute arrives as two far-apart points, and AdvantageScope draws a
+    // slow ramp between them. keepDuplicates() sends every loop's value, so the graphs show steps.
+    for (String name :
+        new String[] {
+          "Drivetrain/LeftVolts",
+          "Drivetrain/RightVolts",
+          "Encoders/LeftCount",
+          "Encoders/LeftMeters",
+          "Encoders/RightMeters",
+          "Encoders/AverageMeters",
+          "Encoders/DistanceGoal",
+          "Gyro/HeadingDegrees",
+          "Gyro/GoalDegrees"
+        }) {
+      Telemetry.keepDuplicates(name);
+    }
   }
 
   // ---- Reading the sensors -------------------------------------------------------------------

@@ -80,6 +80,13 @@ public class Elevator extends SubsystemBase {
     // Start the plan from where the carriage is, and hold it there until told otherwise.
     controller.reset(getHeightMeters());
     controller.setGoal(getHeightMeters());
+    // NetworkTables normally skips a value that hasn't changed, so a value that holds still
+    // arrives as far-apart points and AdvantageScope draws a slow ramp between them.
+    // keepDuplicates() sends every loop's value, so the graphs show steps.
+    Telemetry.keepDuplicates("Elevator/Height");
+    Telemetry.keepDuplicates("Elevator/Setpoint");
+    Telemetry.keepDuplicates("Elevator/Goal");
+    Telemetry.keepDuplicates("Elevator/Volts");
   }
 
   /** How high the carriage is, in meters. */

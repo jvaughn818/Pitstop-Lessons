@@ -65,6 +65,12 @@ public class Intake extends SubsystemBase {
   public Intake() {
     // Nothing in the intake yet: the switch isn't pressed, so it reads true.
     limitSwitchSim.setValue(true);
+
+    // Send these every loop, even when they haven't changed, so the Limit switch graph shows
+    // steps instead of slow ramps (see the Drivetrain constructor).
+    Telemetry.keepDuplicates("Intake/SwitchPressed");
+    Telemetry.keepDuplicates("Intake/HasPiece");
+    Telemetry.keepDuplicates("Intake/Volts");
   }
 
   /** What the switch reads right now, bounces and all. */

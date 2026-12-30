@@ -115,6 +115,13 @@ public class Arm extends SubsystemBase {
     // Changed in REVLib 2027 Beta 1: the simulated encoder has its own sim object (was
     // motorSim.setPosition()).
     motorSim.getRelativeEncoderSim().setPosition(startRotations);
+    // NetworkTables normally skips a value that hasn't changed, so a value that holds still
+    // arrives as far-apart points and AdvantageScope draws a slow ramp between them.
+    // keepDuplicates() sends every loop's value, so the graphs show steps.
+    Telemetry.keepDuplicates("Arm/AngleDegrees");
+    Telemetry.keepDuplicates("Arm/SetpointDegrees");
+    Telemetry.keepDuplicates("Arm/GoalDegrees");
+    Telemetry.keepDuplicates("Arm/Volts");
   }
 
   /** The arm's angle from horizontal, in radians (up is positive). */

@@ -94,6 +94,13 @@ public class Elevator extends SubsystemBase {
     // Sends the whole configuration over CAN. On a real robot, check the result (a StatusCode):
     // a TalonFX that missed its configuration runs with the wrong gains.
     motor.getConfigurator().apply(config);
+    // NetworkTables normally skips a value that hasn't changed, so a value that holds still
+    // arrives as far-apart points and AdvantageScope draws a slow ramp between them.
+    // keepDuplicates() sends every loop's value, so the graphs show steps.
+    Telemetry.keepDuplicates("Elevator/Height");
+    Telemetry.keepDuplicates("Elevator/Setpoint");
+    Telemetry.keepDuplicates("Elevator/Goal");
+    Telemetry.keepDuplicates("Elevator/Volts");
   }
 
   /** How high the carriage is, in meters. */
