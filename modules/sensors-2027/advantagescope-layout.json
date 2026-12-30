@@ -1,0 +1,191 @@
+{
+	"version": "27.0.0-beta-1",
+	"hubs": [
+		{
+			"x": 0,
+			"y": 0,
+			"width": 1100,
+			"height": 650,
+			"state": {
+				"sidebar": {
+					"width": 250,
+					"expanded": []
+				},
+				"tabs": {
+					"selected": 1,
+					"tabs": [
+						{
+							"type": 0,
+							"title": "",
+							"controller": null,
+							"controllerUUID": "pitstop-doc",
+							"renderer": "#/",
+							"controlsHeight": 0
+						},
+						{
+							"type": 2,
+							"title": "Field",
+							"controllerUUID": "pitstop-field",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"sources": [
+									{
+										"type": "robot",
+										"logKey": "NT:/Telemetry/Drivetrain/Pose",
+										"logType": "Pose2d",
+										"visible": true,
+										"options": {
+											"bumpers": ""
+										}
+									},
+									{
+										"type": "ghost",
+										"logKey": "NT:/Telemetry/Drivetrain/TruePose",
+										"logType": "Pose2d",
+										"visible": true,
+										"options": {
+											"color": "#00ffff"
+										}
+									}
+								],
+								"field": "FRC:2026 (2027 WPILib)",
+								"orientation": 0,
+								"size": "large"
+							}
+						},
+						{
+							"type": 1,
+							"title": "Encoders",
+							"controllerUUID": "pitstop-encoders",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"leftSources": [
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Encoders/AverageMeters",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#00ff00",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Encoders/DistanceGoal",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff8c00",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Encoders/LeftMeters",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#0000ff",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Encoders/RightMeters",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff0000",
+											"size": "normal"
+										}
+									}
+								],
+								"rightSources": [],
+								"discreteSources": []
+							}
+						},
+						{
+							"type": 1,
+							"title": "Gyro",
+							"controllerUUID": "pitstop-gyro",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"leftSources": [
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Gyro/HeadingDegrees",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#00ff00",
+											"size": "normal"
+										}
+									},
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Gyro/GoalDegrees",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff8c00",
+											"size": "normal"
+										}
+									}
+								],
+								"rightSources": [],
+								"discreteSources": []
+							}
+						},
+						{
+							"type": 1,
+							"title": "Limit switch",
+							"controllerUUID": "pitstop-limit-switch",
+							"renderer": null,
+							"controlsHeight": 200,
+							"controller": {
+								"leftSources": [
+									{
+										"type": "smooth",
+										"logKey": "NT:/Telemetry/Intake/Volts",
+										"logType": "Number",
+										"visible": true,
+										"options": {
+											"color": "#ff8c00",
+											"size": "normal"
+										}
+									}
+								],
+								"rightSources": [],
+								"discreteSources": [
+									{
+										"type": "stripes",
+										"logKey": "NT:/Telemetry/Intake/SwitchPressed",
+										"logType": "Boolean",
+										"visible": true,
+										"options": {
+											"color": "#ff0000"
+										}
+									},
+									{
+										"type": "stripes",
+										"logKey": "NT:/Telemetry/Intake/HasPiece",
+										"logType": "Boolean",
+										"visible": true,
+										"options": {
+											"color": "#e5b31b"
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"satellites": []
+}

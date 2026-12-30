@@ -92,6 +92,18 @@
 			"author": "jvaughn818"
 		},
 		{
+			"id": "sensors-2027",
+			"title": "Sensors: Encoders, Gyro and Limit Switch (2027 / SystemCore)",
+			"description": "After Robot Starter (2027): a kit-of-parts tank drive with the sensors almost every robot has. Drive a distance by the encoders, turn by SystemCore's built-in gyro, watch odometry track the robot, and stop the intake with a debounced limit switch. WPILib 2027 is in beta.",
+			"subdir": "modules/sensors-2027",
+			"kind": "robot",
+			"order": 35,
+			"group": "Robot programming",
+			"season": 2027,
+			"owner": "Pitstop",
+			"author": "jvaughn818"
+		},
+		{
 			"id": "swerve-drive-2026",
 			"title": "Swerve Drive (2026)",
 			"description": "A simulated swerve drivetrain using only WPILib: field-relative driving from the gamepad or keyboard, odometry shown in AdvantageScope, and three autonomous routines.",

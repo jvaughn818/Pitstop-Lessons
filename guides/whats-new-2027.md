@@ -62,11 +62,17 @@ Nearly every import changes. The usual moves:
 | `edu.wpi.first.math.Matrix`, `VecBuilder` | `org.wpilib.math.linalg.Matrix`, `VecBuilder` |
 | `edu.wpi.first.wpilibj.Timer` | `org.wpilib.system.Timer` |
 | `edu.wpi.first.wpilibj.DigitalInput` | `org.wpilib.hardware.discrete.DigitalInput` |
+| `edu.wpi.first.wpilibj.Encoder`, `simulation.EncoderSim` | `org.wpilib.hardware.rotation.QuadratureEncoder`, `org.wpilib.simulation.QuadratureEncoderSim` |
+| A gyro class (`ADXRS450_Gyro`, a vendor IMU) | SystemCore's built-in `org.wpilib.hardware.imu.OnboardIMU`, simulated by `OnboardIMUSim` |
+| `edu.wpi.first.math.filter.Debouncer` | `org.wpilib.math.filter.Debouncer` |
 | `edu.wpi.first.hal.HAL` | `org.wpilib.hardware.hal.HAL` |
 | `edu.wpi.first.wpilibj.simulation.*` | `org.wpilib.simulation.*` |
 | `edu.wpi.first.wpilibj.smartdashboard.Mechanism2d` | `org.wpilib.smartdashboard.Mechanism2d` |
 | `edu.wpi.first.wpilibj.util.Color8Bit` | `org.wpilib.util.Color8Bit` |
 | `edu.wpi.first.apriltag.*` | `org.wpilib.fields.*` |
+
+See [Sensors (2027)](lesson:sensors-2027) for the encoder, gyro and limit
+switch classes.
 
 ## Robot lifecycle and the Driver Station
 
