@@ -17,7 +17,7 @@ import org.wpilib.math.util.UnitConversions;
  * try</i> are in this file.
  *
  * <p>Units are in the names: meters, seconds, degrees, radians. Field positions are measured from
- * the blue alliance corner: +x toward the red alliance wall, +y to the left as seen from blue.
+ * the field's center: +x toward the blue alliance wall, +y to the left as seen from red.
  */
 public final class Constants {
   private Constants() {}
@@ -70,7 +70,7 @@ public final class Constants {
     public static final double kWheelTraction = 0.97;
 
     /**
-     * FRC carpet has a grain, like a rug. Driving over it pushes the robot slightly toward the red
+     * FRC carpet has a grain, like a rug. Driving over it pushes the robot slightly toward the blue
      * alliance wall (+x), however it drives: this many meters for every meter it travels. Wheels
      * can't feel it, so wheel odometry drifts further and further from the truth.
      */

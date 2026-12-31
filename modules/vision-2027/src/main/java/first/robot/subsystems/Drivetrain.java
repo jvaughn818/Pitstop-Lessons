@@ -321,7 +321,7 @@ public class Drivetrain extends SubsystemBase {
                     velocities.vy * dt * kWheelTraction,
                     velocities.omega * dt)
                 .exp());
-    // And the carpet's grain nudges it toward the red wall, wherever it's going.
+    // And the carpet's grain nudges it toward the blue wall (+x), wherever it's going.
     double traveled = Math.hypot(velocities.vx, velocities.vy) * dt * kWheelTraction;
     truePose =
         new Pose2d(

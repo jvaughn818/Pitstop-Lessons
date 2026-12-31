@@ -188,6 +188,18 @@
 			"author": "jvaughn818"
 		},
 		{
+			"id": "vision-photonvision-2027",
+			"title": "Vision: PhotonVision (2027 / SystemCore)",
+			"description": "After Vision (2027): the same swerve robot with the vision library most FRC teams use. PhotonLib's camera simulator stands in for a PhotonVision coprocessor, and the robot code is what you'd run on a real robot: PhotonCamera, PhotonPoseEstimator, multi-tag results and ambiguity. Java 25. Doesn't simulate on arm64 hosts.",
+			"subdir": "modules/vision-photonvision-2027",
+			"kind": "robot",
+			"order": 79,
+			"group": "Robot programming",
+			"season": 2027,
+			"owner": "Pitstop",
+			"author": "jvaughn818"
+		},
+		{
 			"id": "mechanisms-2026",
 			"title": "Mechanisms: Elevator and Arm (2026)",
 			"description": "Lesson 3: a simulated elevator with an arm on its carriage. Motion profiles, PID and gravity feedforward, preset positions on buttons, and AdvantageScope's Mechanism view.",

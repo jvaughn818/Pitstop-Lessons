@@ -87,7 +87,7 @@ public class RobotContainer {
     // runOnce: do this one thing, then the command ends straight away.
     driver.a().onTrue(Commands.runOnce(drivetrain::resetHeading));
     driver.b().onTrue(Commands.runOnce(() -> fieldRelative = !fieldRelative));
-    // Move the robot's *belief* 1 m toward the red wall (+x), heading unchanged. The real robot
+    // Move the robot's *belief* 1 m toward the blue wall (+x), heading unchanged. The real robot
     // does not move. Odometry alone would stay 1 m off forever; vision pulls it back when the
     // camera can see a tag.
     driver

@@ -102,10 +102,10 @@ public class Vision extends SubsystemBase {
     Pose2d pose = measurement.robotPose();
     // The robot can't be outside the field.
     // TRY IT: also reject measurements where measurement.averageDistanceMeters() is over 3 m.
-    return pose.getX() >= 0.0
-        && pose.getX() <= field.getFieldLength()
-        && pose.getY() >= 0.0
-        && pose.getY() <= field.getFieldWidth();
+    // Changed in 2027: the field's origin is its center, so x runs from -length/2 to +length/2
+    // and y from -width/2 to +width/2 (in 2026 both started at 0 in the blue corner).
+    return Math.abs(pose.getX()) <= field.getFieldLength() / 2.0
+        && Math.abs(pose.getY()) <= field.getFieldWidth() / 2.0;
   }
 
   /**

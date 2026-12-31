@@ -241,10 +241,9 @@ See [Vision (2027)](lesson:vision-2027) and
 
 ## Vendor libraries
 
-Checked by building and running each in simulation. AdvantageKit, Phoenix 6
-and REVLib have Beta 1 builds; the others are checked against the
-vendor-json-repo's `2027_alpha7` bundle and have none yet, so the lessons that
-use them are still on alpha 8:
+Checked by building and running each in simulation. AdvantageKit, Phoenix 6,
+REVLib and PhotonLib have Beta 1 builds; PathPlannerLib has none yet, so
+PathPlanner Autos (2027) is still on alpha 8:
 
 | Library | 2027 build | Status |
 |---------|------------|--------|
@@ -252,11 +251,12 @@ use them are still on alpha 8:
 | REVLib | 2027.0.0-beta-1 (Beta 1) | Works: `CANPort` constructor, `Signal` readings; in simulation `SparkSim.iterate(velocity, position)` returns the applied voltage (was `iterate(rpm, volts, dt)` plus `getAppliedOutput()`), and the encoder is `getRelativeEncoderSim()` |
 | PathPlannerLib | 2027.0.0-alpha-4.1 (`PathplannerLibSystemCoreAlpha.json`) | Works: `ChassisVelocities`, `buildAutoChooser()` returns a `Selectable` |
 | AdvantageKit | 27.0.0-beta-1 (Beta 1) | Works, replay included: `LoggedDashboardChooser` is gone (publish a `Selectable` with `Tunables.publish`, which AdvantageKit logs for replay), the `@AutoLog` processor is `akit-processor` (was `akit-autolog`), and logs are compressed `.wpilogxz` unless the writer has `.withNoCompression()` |
-| PhotonLib | 2027.0.0-alpha-2 | Not yet: built for `2027_alpha5`, which GradleRIO alpha-8 rejects |
+| PhotonLib | v2027.0.0-beta-1 (Beta 1) | Works on x86-64 (no Linux arm64 build): needs WPILib's `CameraServer.json` and `AprilTag.json` vendordeps; `PhotonPoseEstimator(field, robotToCamera)` and `VisionSystemSim.addAprilTags(field)` take a `Field` (was an `AprilTagFieldLayout`) |
 
 See [PathPlanner Autos (2027)](lesson:pathplanner-autos-2027),
-[Motor Controllers (2027)](lesson:motor-controllers-2027) and
-[Logging and Replay with AdvantageKit (2027)](lesson:advantagekit-2027).
+[Motor Controllers (2027)](lesson:motor-controllers-2027),
+[Logging and Replay with AdvantageKit (2027)](lesson:advantagekit-2027) and
+[Vision: PhotonVision (2027)](lesson:vision-photonvision-2027).
 
 ## Moving a 2026 project
 
