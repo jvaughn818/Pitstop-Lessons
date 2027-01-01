@@ -74,4 +74,9 @@ public class Robot extends TimedRobot {
     // Utility mode starts with nothing running.
     CommandScheduler.getInstance().cancelAll();
   }
+
+  // Empty on purpose, like WPILib's templates: without it WPILib prints
+  // "Default simulationPeriodic() method... Override me!" at startup.
+  @Override
+  public void simulationPeriodic() {}
 }

@@ -78,10 +78,10 @@ Comments marked **`TRY IT:`** point at the experiments below. Search for
 > Right after Start, the console may show a few warnings before the camera
 > settles. They're harmless:
 >
-> - **"Watchdog not fed within 0.020000s"**, followed by a list of timings
->   with `Vision.periodic()` in it: the simulated camera's first few frames
->   take longer than one 20 ms loop while it warms up. They stop within a
->   second or two.
+> - **"Watchdog not fed within 0.020000s"** and **"CommandScheduler loop
+>   overrun"**, followed by a list of timings with `Vision.periodic()` in it:
+>   the simulated camera's first few frames take longer than one 20 ms loop
+>   while it warms up. They stop within a second or two.
 > - **"PhotonVision coprocessor at path /photonvision/front is not sending new
 >   data."**: printed once, before the simulated camera's first frame.
 
